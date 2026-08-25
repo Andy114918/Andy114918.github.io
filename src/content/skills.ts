@@ -16,7 +16,8 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: 'RAG pipelines', provenance: 'Adaptive Multi-Index RAG' },
       { name: 'Model Context Protocol (MCP)', provenance: 'Enterprise MCP server' },
-      { name: 'Multi-agent & subagent architectures', provenance: 'Supervisor orchestration' },
+      { name: 'Multi-agent & subagent architectures', provenance: 'LangGraph supervisor' },
+      { name: 'Agentic TDD', provenance: 'Custom Claude Code skills at Elevance' },
       { name: 'Tool / function calling' },
       { name: 'Semantic routing', provenance: 'Dual-index query routing' },
       { name: 'Claude Code' },
@@ -29,16 +30,17 @@ export const skillGroups: SkillGroup[] = [
     relevance: { data: 0, ai: 3, genai: 3 },
     skills: [
       { name: 'LangChain' },
-      { name: 'LlamaIndex' },
+      { name: 'LangGraph', provenance: 'Supervisor / subagent orchestration' },
+      { name: 'LlamaIndex', provenance: 'Multi-index RAG routing' },
       { name: 'AutoGen' },
       { name: 'Golden sets', provenance: '200-question RAG eval set' },
       { name: 'LLM-as-a-judge' },
-      { name: 'RAGAS' },
+      { name: 'RAGAS', provenance: 'RAG regression suite' },
       { name: 'Offline & online evals' },
       { name: 'Regression testing', provenance: 'Run on every index change' },
       { name: 'Human-in-the-loop review' },
       { name: 'Prompt & context-window optimization' },
-      { name: 'Fine-tuning (LoRA, QLoRA)' },
+      { name: 'Fine-tuning (LoRA, QLoRA)', provenance: 'Text-to-SQL model at Elevance' },
     ],
   },
   {
@@ -46,7 +48,7 @@ export const skillGroups: SkillGroup[] = [
     name: 'Vector & Context Engineering',
     relevance: { data: 1, ai: 3, genai: 3 },
     skills: [
-      { name: 'Pinecone' },
+      { name: 'Pinecone', provenance: 'Dense vector store, multi-index RAG' },
       { name: 'Chroma' },
       { name: 'Milvus' },
       { name: 'Embedding models & semantic search' },
@@ -59,7 +61,7 @@ export const skillGroups: SkillGroup[] = [
     relevance: { data: 1, ai: 3, genai: 3 },
     skills: [
       { name: 'Model serving & API gateways' },
-      { name: 'LangSmith' },
+      { name: 'LangSmith', provenance: 'Distributed tracing for agent runs' },
       { name: 'Langfuse' },
       { name: 'OpenTelemetry tracing' },
       { name: 'Cost & token tracking', provenance: 'Agent orchestration instrumentation' },
@@ -72,7 +74,11 @@ export const skillGroups: SkillGroup[] = [
     name: 'Data Ecosystem',
     relevance: { data: 3, ai: 2, genai: 1 },
     skills: [
+      { name: 'Databricks', provenance: 'Risk model + ETL at Charter' },
+      { name: 'MLflow', provenance: 'Model registry at Charter' },
       { name: 'Apache Spark', provenance: 'EMR at Charter, Dataproc at KVK' },
+      { name: 'PySpark' },
+      { name: 'Apache Airflow', provenance: 'Batch ETL orchestration' },
       { name: 'Spark SQL' },
       { name: 'DataFrames & RDDs' },
       { name: 'Hadoop' },
@@ -92,7 +98,7 @@ export const skillGroups: SkillGroup[] = [
     relevance: { data: 3, ai: 2, genai: 2 },
     skills: [
       { name: 'AWS — EMR, S3, EC2, Glue, SNS', provenance: 'Production at Charter' },
-      { name: 'Snowflake', provenance: 'End-to-end pipelines at Charter' },
+      { name: 'Snowflake', provenance: 'Pipelines + ML feature store at Charter' },
       { name: 'Azure — Databricks, Synapse, Data Factory, ADLS, Cosmos DB', provenance: 'KVK Tech' },
       { name: 'GCP — BigQuery, Dataproc, GKE, Cloud SQL, Cloud Functions' },
       { name: 'Terraform (multi-cloud IaC)' },
@@ -106,7 +112,7 @@ export const skillGroups: SkillGroup[] = [
     relevance: { data: 2, ai: 3, genai: 2 },
     skills: [
       { name: 'REST / gRPC APIs' },
-      { name: 'FastAPI' },
+      { name: 'FastAPI', provenance: 'RAG service interface' },
       { name: 'Microservices' },
       { name: 'Message queues (Kafka, SQS)' },
       { name: 'Docker' },

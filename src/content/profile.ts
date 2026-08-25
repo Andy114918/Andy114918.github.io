@@ -14,7 +14,7 @@ export const profile = {
 /** Shown under the name — changes with the selected lens. */
 export const headline: Record<Lens, string> = {
   data: 'Data Platform Engineer',
-  ai: 'AI / Data Platform Engineer',
+  ai: 'AI & Data Platform Engineer',
   genai: 'Gen AI & Agent Engineer',
 }
 
@@ -24,17 +24,18 @@ export const headline: Record<Lens, string> = {
  */
 export const pitch: Record<Lens, string> = {
   data:
-    'Four years building production data platforms across AWS, Azure and GCP — 5 TB warehouse ' +
-    'migrations, Spark and Snowflake pipelines, and multi-cloud infrastructure as code — in ' +
-    'healthcare, telecom and pharma.',
+    'Five years building production data platforms across AWS, Azure and GCP — a 5 TB ' +
+    'zero-downtime Synapse migration, Databricks and Snowflake pipelines, an ML feature store, ' +
+    'and multi-cloud infrastructure as code — in healthcare, telecom and pharma.',
   ai:
-    'I build the pipelines that feed models and the systems that serve them. Four years of ' +
+    'I build the pipelines that feed models and the systems that serve them. Five years of ' +
     'production data engineering across three clouds, plus RAG, MCP and multi-agent systems ' +
-    'taken from prototype to deployed service — with the evaluation loops to prove they work.',
+    'carried from proof of concept to deployed service — including a QLoRA-fine-tuned ' +
+    'text-to-SQL model with its own evaluation set and hallucination guardrails.',
   genai:
-    'RAG pipelines, MCP servers and multi-agent orchestration, built on four years of production ' +
-    'data infrastructure. I care most about the part most demos skip: golden sets, regression ' +
-    'checks, tracing and cost accounting.',
+    'RAG pipelines, MCP servers and LangGraph multi-agent orchestration, built on five years of ' +
+    'production data infrastructure. I care most about the part most demos skip: golden sets, ' +
+    'RAGAS and LLM-as-a-judge regression checks, distributed tracing, and cost accounting.',
 }
 
 /** One line of context under the pitch, per lens. */

@@ -140,10 +140,10 @@ export const projects: Project[] = [
       'prose or in structured metadata — then retrieves accordingly. Deployed as a containerized ' +
       'service behind a REST API with queue-based ingestion, processing thousands of documents ' +
       'daily for sub-second retrieval.',
-    stack: ['Python', 'Spark SQL', 'Vector store', 'REST API', 'Docker', 'Message queue'],
+    stack: ['LlamaIndex', 'Pinecone', 'RAGAS', 'FastAPI', 'Spark SQL', 'Kafka / SQS', 'Docker'],
     highlights: [
-      'Dual-routing retrieval instead of one-index-fits-all',
-      'Evaluated against a 200-question golden set',
+      'Dual-routing between Pinecone dense vectors and structured SQL metadata',
+      'Evaluated with RAGAS and LLM-as-a-judge against a 200-question golden set',
       'Automated regression checks on every index change',
     ],
     metrics: [
@@ -225,10 +225,10 @@ export const projects: Project[] = [
       'A custom MCP server that connects enterprise data pipelines and infrastructure logs ' +
       'directly to Claude, so the model can diagnose pipeline failures by reading Terraform state ' +
       'and SSIS execution logs — without any database credential ever reaching the model.',
-    stack: ['Model Context Protocol', 'Python', 'Terraform state', 'SSIS logs', 'Tool calling'],
+    stack: ['MCP (stdio / SSE)', 'JSON-RPC', 'IAM role assumption', 'Terraform state', 'SSIS logs'],
     highlights: [
-      'Resource schemas and tool-calling endpoints across the MCP lifecycle',
-      'Credential isolation by design — the model sees data, never secrets',
+      'Strict JSON-RPC resource schemas and tool-calling endpoints across the MCP lifecycle',
+      'Credential isolation via strict IAM role assumption — the model sees data, never secrets',
       'Autonomous root-cause analysis of pipeline failures',
     ],
     metrics: [
@@ -282,16 +282,10 @@ export const projects: Project[] = [
       'A hierarchical multi-agent system in which a supervisor dynamically delegates ' +
       'domain-specific tasks to specialised subagents with their own tools and skills. Every run ' +
       'is traced with token and cost tracking so planning failures surface rather than hide.',
-    stack: [
-      'Claude Code',
-      'Multi-agent orchestration',
-      'Custom API tools',
-      'Tracing',
-      'Cost tracking',
-    ],
+    stack: ['LangGraph', 'LangSmith', 'Claude Code', 'REST / gRPC tools', 'Python skills'],
     highlights: [
-      'Supervisor delegates dynamically rather than following a fixed script',
-      'Per-run tracing with token and cost accounting',
+      'LangGraph supervisor delegates dynamically rather than following a fixed script',
+      'LangSmith distributed tracing with token optimization and cost tracking',
       'End-to-end automated fetch → process → summarise over multi-source streams',
     ],
     metrics: [],
