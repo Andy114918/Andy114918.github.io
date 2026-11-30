@@ -51,7 +51,7 @@ describe('every section renders with its heading', () => {
     ['Work', <Work />, 'Systems I built end to end'],
     ['FieldResults', <FieldResults />, 'AgriAI in the field'],
     ['Systems', <Systems />, 'The architecture, not the buzzwords'],
-    ['Experience', <Experience />, 'Four years shipping to production'],
+    ['Experience', <Experience />, 'Five years shipping to production'],
     ['Journey', <Journey />, 'Research alongside the day job'],
     ['Research', <Research />, 'Original work, independently recognised'],
     ['Press', <Press />, 'Covered by ten outlets'],

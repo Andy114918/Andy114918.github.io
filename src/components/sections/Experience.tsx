@@ -10,8 +10,8 @@ export function Experience() {
     <Section
       id="experience"
       eyebrow="Production experience"
-      title="Four years shipping to production"
-      lead="Four years across healthcare, telecom and pharma — building the pipelines, platforms and cloud infrastructure these companies run on."
+      title="Five years shipping to production"
+      lead="Five years across healthcare, telecom and pharma — building the pipelines, platforms and cloud infrastructure these companies run on."
       tone="raised"
     >
       <ol className="space-y-10">
