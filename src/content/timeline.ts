@@ -75,7 +75,7 @@ export const timeline: TimelineEvent[] = [
   },
   {
     id: 'elevance',
-    date: 'Feb 2024 – Jun 2025',
+    date: 'Feb 2024 – Present',
     order: 202402,
     track: 'work',
     title: 'AI / Data Platform Engineer, Elevance Health',
