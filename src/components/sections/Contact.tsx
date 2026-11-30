@@ -5,7 +5,6 @@ const LINKS = [
   { label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
   { label: 'Phone', value: profile.phone, href: `tel:${profile.phone.replace(/[^+\d]/g, '')}` },
   { label: 'LinkedIn', value: 'anirudh-edupuganti', href: profile.linkedin, external: true },
-  { label: 'Resume', value: 'Download PDF', href: profile.resumePath, download: true },
 ]
 
 export function Contact() {
@@ -24,7 +23,6 @@ export function Contact() {
               <a
                 href={link.href}
                 {...(link.external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
-                {...(link.download ? { download: true } : {})}
                 className="break-words text-sm font-medium text-accent hover:underline"
               >
                 {link.value}

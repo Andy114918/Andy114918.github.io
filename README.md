@@ -83,5 +83,5 @@ never rests on colour alone.
 
 This repo is deliberately isolated from the folder holding personal documents. `.gitignore`
 additionally blocks passport, visa, I-94, LCA, transcript and similar patterns as a second line
-of defence. Only an explicit allowlist of assets is published: the headshot, the resume PDF,
-press clippings, patent publication pages, and award certificates.
+of defence. Only an explicit allowlist of assets is published: the headshot, press clippings,
+patent publication pages, and award certificates.

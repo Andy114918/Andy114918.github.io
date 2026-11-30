@@ -79,7 +79,6 @@ describe('layout chrome', () => {
     mount(<Footer />)
     expect(screen.getByRole('link', { name: 'Email' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'LinkedIn' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Resume' })).toBeInTheDocument()
   })
 
   it('renders nothing when the command palette is closed', () => {

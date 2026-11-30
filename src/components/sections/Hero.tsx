@@ -82,14 +82,6 @@ export function Hero() {
                 Get in touch
               </a>
               <a
-                href={profile.resumePath}
-                download
-                className="rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium
-                           text-fg transition-colors hover:border-accent"
-              >
-                Download resume
-              </a>
-              <a
                 href={profile.linkedin}
                 target="_blank"
                 rel="noreferrer noopener"

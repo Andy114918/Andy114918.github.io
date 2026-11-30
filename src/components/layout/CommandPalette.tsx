@@ -51,13 +51,6 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         run: () => navigate(`/case/${p.slug}`),
       })),
       {
-        id: 'action-resume',
-        label: 'Download resume (PDF)',
-        group: 'Actions',
-        keywords: 'cv pdf download',
-        run: () => window.open(profile.resumePath, '_blank', 'noopener'),
-      },
-      {
         id: 'action-email',
         label: `Email ${profile.email}`,
         group: 'Actions',

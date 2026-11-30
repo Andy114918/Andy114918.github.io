@@ -23,9 +23,6 @@ export function Footer() {
           >
             LinkedIn
           </a>
-          <a href={profile.resumePath} download className="link-underline hover:text-fg">
-            Resume
-          </a>
         </div>
       </div>
 
