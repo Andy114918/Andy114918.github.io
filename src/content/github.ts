@@ -4,6 +4,10 @@
  * Every count here was checked against the repository it describes. When a repo
  * changes, update this file and nothing else.
  */
+export type Diagram =
+  | { kind: 'flow'; steps: { title: string; detail: string }[]; label: string }
+  | { kind: 'match'; heading: string; rows: { from: string; to: string }[]; label: string }
+
 export interface GithubProject {
   id: string
   name: string
@@ -15,10 +19,13 @@ export interface GithubProject {
   repoUrl?: string
   liveUrl?: string
   liveLabel?: string
-  image?: string
-  imageAlt?: string
-  /** Shown instead of a screenshot. */
-  tools?: { name: string; detail: string }[]
+  /** Featured projects lead with one result and a small diagram. */
+  featured?: {
+    result: string
+    resultLabel: string
+    points: [string, string]
+    diagram: Diagram
+  }
   note?: string
 }
 
@@ -38,6 +45,23 @@ export const githubProjects: GithubProject[] = [
   {
     id: 'job-finder',
     name: 'job-finder',
+    featured: {
+      result: 'Every hour',
+      resultLabel: 'new US job postings, minus the ones already applied to',
+      points: [
+        'Recognizes the same job when another vendor reposts it under a new title',
+        'Claude prepares each application; nothing is emailed until the user approves',
+      ],
+      diagram: {
+        kind: 'flow',
+        label: 'How job-finder works',
+        steps: [
+          { title: 'Job boards and career pages', detail: 'collected hourly' },
+          { title: 'Private MCP server', detail: 'filters and removes reposts' },
+          { title: 'Claude', detail: 'search, tailor, apply' },
+        ],
+      },
+    },
     tagline: 'A private job-search server that works inside Claude',
     problem:
       'The same contract role is often reposted by several vendors, so it is easy to apply twice. ' +
@@ -50,12 +74,27 @@ export const githubProjects: GithubProject[] = [
     ],
     stack: ['TypeScript', 'Python', 'MCP', 'Cloudflare Workers', 'D1', 'GitHub Actions'],
     repoUrl: `${GH}/job-finder`,
-    image: '/media/projects/job-finder.webp',
-    imageAlt: 'Terminal demo of job-finder hiding reposts of a job after the user applies to it',
   },
   {
     id: 'ai-web-crawler',
     name: 'ai-web-crawler',
+    featured: {
+      result: 'No API key',
+      resultLabel: 'needed to let Claude, Cursor or VS Code read websites',
+      points: [
+        'Runs on your own computer and saves pages, so asking again is instant',
+        'Shows what changed on a page since the last visit',
+      ],
+      diagram: {
+        kind: 'flow',
+        label: 'How ai-web-crawler works',
+        steps: [
+          { title: 'Claude, Cursor or VS Code', detail: 'asks for a page' },
+          { title: 'Crawler on your computer', detail: 'six MCP tools' },
+          { title: 'Clean text', detail: 'saved and searchable' },
+        ],
+      },
+    },
     tagline: 'A web crawler that runs on your own computer, for any MCP app',
     problem:
       'AI tools usually need a paid service to read websites. This one gives Claude, Cursor or VS Code ' +
@@ -68,12 +107,28 @@ export const githubProjects: GithubProject[] = [
     ],
     stack: ['TypeScript', 'Node.js', 'MCP', 'SQLite', 'Vitest'],
     repoUrl: `${GH}/ai-web-crawler`,
-    image: '/media/projects/ai-web-crawler.webp',
-    imageAlt: 'Terminal demo of ai-web-crawler returning a web page as clean text',
   },
   {
     id: 'cloud-atlas',
     name: 'Cloud Atlas',
+    featured: {
+      result: '643 services',
+      resultLabel: 'across Google Cloud, AWS and Azure, in one search',
+      points: [
+        'Shows what each service is called on the other two clouds',
+        'Covers 119 everyday tasks and 17 job roles with worked projects',
+      ],
+      diagram: {
+        kind: 'match',
+        label: 'Example comparison from Cloud Atlas',
+        heading: 'Data warehouse',
+        rows: [
+          { from: 'Google Cloud', to: 'BigQuery' },
+          { from: 'AWS', to: 'Amazon Redshift' },
+          { from: 'Azure', to: 'Microsoft Fabric' },
+        ],
+      },
+    },
     tagline: 'One place to look up any Google Cloud, AWS or Azure service',
     problem:
       'Each cloud has its own name for the same thing. Cloud Atlas shows what a service does and what ' +
@@ -88,8 +143,6 @@ export const githubProjects: GithubProject[] = [
     repoUrl: `${GH}/cloud-atlas`,
     liveUrl: 'https://andy114918.github.io/cloud-atlas/',
     liveLabel: 'Open the live site',
-    image: '/media/projects/cloud-atlas.webp',
-    imageAlt: 'Cloud Atlas comparing data warehouse services on Google Cloud, AWS and Azure',
   },
   {
     id: 'data-ingestion',
@@ -105,8 +158,6 @@ export const githubProjects: GithubProject[] = [
     ],
     stack: ['Python', 'pandas', 'Gemini API'],
     repoUrl: `${GH}/Data-ingestion-with-AI`,
-    image: '/media/projects/data-ingestion-with-ai.webp',
-    imageAlt: 'Terminal output mapping two CSV files with different headers to one schema',
   },
   {
     id: 'weather-mcp',
@@ -121,10 +172,6 @@ export const githubProjects: GithubProject[] = [
       'Returns a clear error when the weather service cannot be reached',
     ],
     stack: ['Python', 'MCP Python SDK', 'uv', 'National Weather Service API'],
-    tools: [
-      { name: 'get_alerts(state)', detail: 'Active weather alerts for a US state' },
-      { name: 'get_forecast(latitude, longitude)', detail: 'Forecast for the next five periods' },
-    ],
     note: 'Runs on my computer; the code is not on GitHub.',
   },
 ]

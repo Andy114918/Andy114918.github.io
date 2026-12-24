@@ -9,11 +9,13 @@ import { Home } from '@/pages/Home'
 import { CaseStudy } from '@/pages/CaseStudy'
 import { NotFound } from '@/pages/NotFound'
 
-/** Reset scroll on route change, but leave in-page hash jumps alone. */
+/** Reset scroll on route change, or go to the section named in the hash. */
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
     if (!hash) window.scrollTo(0, 0)
+    // Arriving from another page: the section exists only once the route renders.
+    else document.getElementById(hash.slice(1))?.scrollIntoView()
   }, [pathname, hash])
   return null
 }

@@ -1,21 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import type { ReactElement } from 'react'
 
 import { LensProvider } from '@/lens/LensContext'
 import { Hero } from '@/components/sections/Hero'
-import { Impact } from '@/components/sections/Impact'
 import { Work } from '@/components/sections/Work'
-import { FieldResults } from '@/components/sections/FieldResults'
 import { GithubProjects } from '@/components/sections/GithubProjects'
 import { Experience } from '@/components/sections/Experience'
-import { Journey } from '@/components/sections/Journey'
-import { Research } from '@/components/sections/Research'
-import { Press } from '@/components/sections/Press'
-import { Community } from '@/components/sections/Community'
 import { Skills } from '@/components/sections/Skills'
-import { Credentials, Education } from '@/components/sections/Credentials'
+import { Credentials } from '@/components/sections/Credentials'
+import { Recognition } from '@/components/sections/Recognition'
 import { Contact } from '@/components/sections/Contact'
 import { Nav } from '@/components/layout/Nav'
 import { Footer } from '@/components/layout/Footer'
@@ -45,21 +41,15 @@ function mount(ui: ReactElement, route = '/') {
  * missing headings, which is the failure mode unit tests cannot see.
  */
 describe('every section renders with its heading', () => {
-  const cases: Array<[string, ReactElement, string | RegExp]> = [
+  const cases: Array<[string, ReactElement, string]> = [
     ['Hero', <Hero />, 'Anirudh Edupuganti'],
-    ['Impact', <Impact />, 'Selected impact'],
-    ['Work', <Work />, 'How the larger systems work'],
-    ['FieldResults', <FieldResults />, 'AgriAI in the field'],
-    ['GithubProjects', <GithubProjects />, 'Tools I have built'],
-    ['Experience', <Experience />, 'Where I have worked and what I built'],
-    ['Journey', <Journey />, 'Research alongside the day job'],
-    ['Research', <Research />, 'Original work, independently recognised'],
-    ['Press', <Press />, 'Covered by ten outlets'],
-    ['Community', <Community />, 'Outside the work'],
-    ['Skills', <Skills />, 'What I work with, and where I used it'],
-    ['Education', <Education />, 'Degrees'],
-    ['Credentials', <Credentials />, /certificates, and what each one covers/],
-    ['Contact', <Contact />, /Open to Data, AI and Gen AI/],
+    ['Experience', <Experience />, 'Work experience'],
+    ['GithubProjects', <GithubProjects />, 'Projects'],
+    ['Work', <Work />, 'Case studies'],
+    ['Skills', <Skills />, 'Skills'],
+    ['Credentials', <Credentials />, 'Education and certifications'],
+    ['Recognition', <Recognition />, 'Research and recognition'],
+    ['Contact', <Contact />, 'Contact me'],
   ]
 
   it.each(cases)('%s', (_name, element, heading) => {
@@ -68,7 +58,40 @@ describe('every section renders with its heading', () => {
   })
 })
 
+describe('show all', () => {
+  it('reveals every certificate only when asked', async () => {
+    mount(<Credentials />)
+    expect(screen.queryByText('Agentic Frameworks')).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Show all 22 certificates' }))
+    expect(screen.getByText('Agentic Frameworks')).toBeInTheDocument()
+  })
+
+  it('opens press, publications, timeline and community', async () => {
+    mount(<Recognition />)
+    for (const b of screen.getAllByRole('button', { name: /Show all/ })) await userEvent.click(b)
+    expect(screen.getByText('The Hindu')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Recognition' })).toBeInTheDocument()
+    expect(screen.getByText('Patents')).toBeInTheDocument()
+  })
+
+  it('features three projects and two case studies', () => {
+    mount(<GithubProjects />)
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(3)
+    mount(<Work />)
+    expect(screen.getAllByRole('link', { name: /case study$/ })).toHaveLength(2)
+  })
+})
+
 describe('layout chrome', () => {
+  it('opens the phone menu and closes it after a choice', async () => {
+    mount(<Nav theme="dark" onToggleTheme={() => {}} onOpenPalette={() => {}} />)
+    await userEvent.click(screen.getByRole('button', { name: 'Menu' }))
+    const links = screen.getAllByRole('link', { name: 'Skills' })
+    expect(links).toHaveLength(2)
+    await userEvent.click(links[1]!)
+    expect(screen.getAllByRole('link', { name: 'Skills' })).toHaveLength(1)
+  })
+
   it('renders the nav with its section links and no role tabs', () => {
     mount(<Nav theme="dark" onToggleTheme={() => {}} onOpenPalette={() => {}} />)
     expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()

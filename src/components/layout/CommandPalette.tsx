@@ -167,7 +167,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
                             }`}
               >
                 <span className="truncate">{item.label}</span>
-                <span className="shrink-0 font-mono text-[0.65rem] text-faint">{item.group}</span>
+                <span className="shrink-0 font-mono text-xs text-faint">{item.group}</span>
               </button>
             </li>
           ))}

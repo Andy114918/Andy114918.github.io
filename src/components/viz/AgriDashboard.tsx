@@ -47,7 +47,7 @@ function ChartTooltip({
   if (!active || !payload?.length) return null
   return (
     <div className="rounded-lg border border-line bg-surface px-3 py-2 shadow-lg">
-      {label !== undefined && <p className="mb-1 font-mono text-[0.7rem] text-faint">{label}</p>}
+      {label !== undefined && <p className="mb-1 font-mono text-xs text-faint">{label}</p>}
       {payload.map((entry) => (
         <p key={String(entry.name)} className="flex items-center gap-2 text-xs text-fg">
           <span
@@ -71,7 +71,7 @@ function StatTile({ value, label, detail }: { value: string; label: string; deta
     <div className="card p-4">
       <p className="font-mono text-2xl font-semibold text-accent">{value}</p>
       <p className="mt-1 text-xs font-medium text-fg">{label}</p>
-      <p className="mt-0.5 text-[0.7rem] leading-relaxed text-faint">{detail}</p>
+      <p className="mt-0.5 text-xs leading-relaxed text-faint">{detail}</p>
     </div>
   )
 }
@@ -209,7 +209,7 @@ export function AgriDashboard() {
             onClick={() => setShowTable((v) => !v)}
             aria-pressed={showTable}
             className="shrink-0 rounded-md border border-line bg-raised px-2.5 py-1
-                       font-mono text-[0.7rem] text-muted transition-colors hover:text-fg"
+                       font-mono text-xs text-muted transition-colors hover:text-fg"
           >
             {showTable ? 'Show chart' : 'Show table'}
           </button>
@@ -320,7 +320,7 @@ export function AgriDashboard() {
         )}
       </figure>
 
-      <p className="text-[0.7rem] leading-relaxed text-faint">Source: {PAPER_CITATION}</p>
+      <p className="text-xs leading-relaxed text-faint">Source: {PAPER_CITATION}</p>
     </div>
   )
 }

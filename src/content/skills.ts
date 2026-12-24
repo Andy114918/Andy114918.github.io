@@ -8,7 +8,7 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'ai-ml',
     name: 'AI and machine learning',
-    summary: 'Building, fine-tuning and testing LLM and predictive systems.',
+    summary: 'Fine-tuned LLMs, RAG and evaluation at Elevance Health; predictive models at Charter.',
     relevance: { data: 2, ai: 3, genai: 3 },
     skills: [
       { name: 'RAG', provenance: 'Data lineage assistant at Elevance Health' },
@@ -26,7 +26,7 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'data',
     name: 'Programming and data',
-    summary: 'Pipelines, warehouses and the code around them.',
+    summary: 'Production pipelines at Elevance Health and Charter.',
     relevance: { data: 3, ai: 3, genai: 2 },
     skills: [
       { name: 'Python', provenance: 'AI pipelines at Elevance Health' },
@@ -44,7 +44,7 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'cloud',
     name: 'Cloud and deployment',
-    summary: 'Getting systems running on AWS, Azure and Google Cloud.',
+    summary: 'A 5 TB Azure migration at KVK Tech; Spark on Amazon EMR at Charter.',
     relevance: { data: 3, ai: 2, genai: 2 },
     skills: [
       { name: 'AWS: S3, EMR, ECS, SQS', provenance: 'EMR pipelines at Charter' },
@@ -58,7 +58,7 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'governance',
     name: 'Analytics and governance',
-    summary: 'Working safely with regulated data, and reporting on it.',
+    summary: 'HIPAA controls at Elevance Health; FDA audit controls at KVK Tech.',
     relevance: { data: 2, ai: 2, genai: 2 },
     skills: [
       { name: 'HIPAA, PII and PHI security', provenance: 'SQL sandbox at Elevance Health' },
@@ -72,7 +72,7 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'mcp-tools',
     name: 'MCP and developer tools',
-    summary: 'Connecting AI assistants such as Claude to real tools and data.',
+    summary: 'Three MCP servers: job-finder, ai-web-crawler and weather.',
     relevance: { data: 1, ai: 3, genai: 3 },
     skills: [
       { name: 'Model Context Protocol (MCP)', provenance: 'job-finder, ai-web-crawler, weather server' },

@@ -16,10 +16,9 @@
     --raised: 247 248 250;
     --line: 224 228 235;
     --fg: 17 22 31;
-    --muted: 88 97 113;
-    /* 5.0:1 on --bg. The previous value measured 3.3:1 and failed WCAG AA
-       for normal text; Lighthouse flagged it on the hero sub-line. */
-    --faint: 100 109 125;
+    --muted: 60 68 82;
+    /* Close to --muted on purpose: small gray text was hard to read. */
+    --faint: 72 81 96;
     --accent: 29 78 216;
     --accent-fg: 255 255 255;
   }
@@ -30,10 +29,9 @@
     --raised: 21 25 33;
     --line: 38 44 56;
     --fg: 233 237 243;
-    --muted: 148 158 175;
-    /* 5.4:1 on --bg, up from 3.9:1. Still clearly below --muted, so the
-       three-step text hierarchy is preserved. */
-    --faint: 125 134 150;
+    --muted: 184 192 206;
+    /* Close to --muted on purpose: small gray text was hard to read. */
+    --faint: 160 169 185;
     --accent: 96 165 250;
     --accent-fg: 8 10 14;
   }
@@ -41,7 +39,7 @@
   html {
     scroll-behavior: smooth;
     /* Sticky header is 4rem; without this an anchor jump hides the heading. */
-    scroll-padding-top: 8rem;
+    scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -111,9 +109,9 @@
     @apply mx-auto w-full max-w-content px-5 sm:px-8;
   }
 
-  /* Small uppercase label used above every section heading. */
+  /* Label above a figure or panel. */
   .eyebrow {
-    @apply font-mono text-[0.7rem] uppercase tracking-[0.18em] text-faint;
+    @apply text-sm font-medium text-muted;
   }
 
   .card {
@@ -122,7 +120,7 @@
 
   .chip {
     @apply inline-flex items-center rounded-md border border-line bg-raised px-2 py-1
-           font-mono text-[0.7rem] text-muted;
+           text-xs text-muted;
   }
 
   .link-underline {

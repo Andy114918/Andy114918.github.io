@@ -1,8 +1,7 @@
 import { Section } from '@/components/ui/primitives'
-import { profile } from '@/content/profile'
+import { availability, profile } from '@/content/profile'
 
 const LINKS = [
-  { label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
   { label: 'Phone', value: profile.phone, href: `tel:${profile.phone.replace(/[^+\d]/g, '')}` },
   { label: 'LinkedIn', value: 'anirudh-edupuganti', href: profile.linkedin, external: true },
   { label: 'GitHub', value: 'Andy114918', href: profile.github, external: true },
@@ -10,21 +9,24 @@ const LINKS = [
 
 export function Contact() {
   return (
-    <Section
-      id="contact"
-      eyebrow="Contact"
-      title="Open to Data, AI and Gen AI engineering roles"
-      lead="Based in Chicago, IL. Happy to talk through any of the systems on this site in more detail — including the parts that did not work."
-    >
-      <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <Section id="contact" title="Contact me" lead={`${availability}. Based in ${profile.location}.`} tone="raised">
+      {/* Sized to stay on one line down to a 320px screen. */}
+      <a
+        href={`mailto:${profile.email}`}
+        className="whitespace-nowrap text-[clamp(1.05rem,5.2vw,1.875rem)] font-semibold tracking-tight
+                   text-accent hover:underline"
+      >
+        {profile.email}
+      </a>
+      <dl className="mt-6 flex flex-col gap-x-12 gap-y-4 sm:flex-row">
         {LINKS.map((link) => (
-          <div key={link.label} className="card p-5">
-            <dt className="eyebrow">{link.label}</dt>
-            <dd className="mt-2">
+          <div key={link.label}>
+            <dt className="text-base text-muted">{link.label}</dt>
+            <dd>
               <a
                 href={link.href}
                 {...(link.external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
-                className="break-words text-sm font-medium text-accent hover:underline"
+                className="whitespace-nowrap text-base font-medium text-accent hover:underline"
               >
                 {link.value}
               </a>

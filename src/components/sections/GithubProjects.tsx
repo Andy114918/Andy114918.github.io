@@ -1,127 +1,156 @@
-import { Reveal, Section } from '@/components/ui/primitives'
-import { experiments, githubProjects, githubUrl, type GithubProject } from '@/content/github'
+import { Section, ShowAll } from '@/components/ui/primitives'
+import {
+  experiments,
+  githubProjects,
+  githubUrl,
+  type Diagram,
+  type GithubProject,
+} from '@/content/github'
 
-function Preview({ project }: { project: GithubProject }) {
-  if (project.image) {
+function DiagramView({ diagram }: { diagram: Diagram }) {
+  if (diagram.kind === 'match') {
     return (
-      <img
-        src={project.image}
-        alt={project.imageAlt ?? ''}
-        width={1000}
-        height={540}
-        loading="lazy"
-        className="h-auto w-full rounded-lg border border-line"
-      />
+      <figure
+        aria-label={diagram.label}
+        className="flex h-full flex-col justify-center rounded-lg bg-raised p-5"
+      >
+        <figcaption className="text-base font-semibold">{diagram.heading}</figcaption>
+        <dl className="mt-3 divide-y divide-line">
+          {diagram.rows.map((r) => (
+            <div key={r.from} className="flex flex-wrap justify-between gap-x-4 py-3 text-base">
+              <dt className="text-muted">{r.from}</dt>
+              <dd className="font-medium text-fg">{r.to}</dd>
+            </div>
+          ))}
+        </dl>
+      </figure>
     )
   }
   return (
-    <div className="rounded-lg border border-line bg-raised p-5">
-      <p className="text-sm font-semibold">Tools it gives Claude</p>
-      <dl className="mt-4 space-y-4">
-        {project.tools?.map((t) => (
-          <div key={t.name}>
-            <dt className="break-words font-mono text-sm text-accent">{t.name}</dt>
-            <dd className="mt-1 text-sm text-muted">{t.detail}</dd>
-          </div>
+    <figure aria-label={diagram.label} className="h-full rounded-lg bg-raised p-5">
+      <ol>
+        {diagram.steps.map((s, i) => (
+          <li key={s.title}>
+            {i > 0 && (
+              <svg
+                width="16"
+                height="20"
+                viewBox="0 0 16 20"
+                fill="none"
+                aria-hidden="true"
+                className="mx-auto text-accent"
+              >
+                <path d="M8 2v15M3 12l5 5 5-5" stroke="currentColor" strokeWidth="2" />
+              </svg>
+            )}
+            <div className="rounded-md border border-line bg-surface px-3 py-2 text-center">
+              <p className="text-base font-semibold leading-snug">{s.title}</p>
+              <p className="text-sm text-muted">{s.detail}</p>
+            </div>
+          </li>
         ))}
-      </dl>
-    </div>
+      </ol>
+    </figure>
+  )
+}
+
+const CTA =
+  'inline-block rounded-lg border border-accent px-4 py-2.5 text-base font-semibold text-accent ' +
+  'transition-colors hover:bg-accent hover:text-accent-fg'
+
+function FeaturedCard({ project }: { project: GithubProject }) {
+  const f = project.featured
+  if (!f) return null
+  const href = project.liveUrl ?? project.repoUrl
+  return (
+    <li className="card flex flex-col p-6">
+      <h3 className="text-lg font-semibold tracking-tight">{project.name}</h3>
+      <p className="mt-4 text-3xl font-semibold tracking-tight text-accent">{f.result}</p>
+      <p className="mt-1 text-base leading-snug text-fg lg:min-h-[2.75rem]">{f.resultLabel}</p>
+      <div className="mt-5 lg:h-[17.5rem]">
+        <DiagramView diagram={f.diagram} />
+      </div>
+      <ul className="mt-5 flex-1 list-disc space-y-2 pl-5 text-base leading-relaxed text-fg marker:text-muted">
+        {f.points.map((p) => (
+          <li key={p}>{p}</li>
+        ))}
+      </ul>
+      <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <a href={href} target="_blank" rel="noreferrer noopener" className={CTA}>
+          {project.liveUrl ? 'Open Cloud Atlas' : `Try ${project.name}`}
+        </a>
+        {project.liveUrl && (
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="text-base font-medium text-accent hover:underline"
+          >
+            See the code
+          </a>
+        )}
+      </div>
+    </li>
   )
 }
 
 export function GithubProjects() {
+  const featured = githubProjects.filter((p) => p.featured)
+  const rest = [
+    ...githubProjects
+      .filter((p) => !p.featured)
+      .map((p) => ({
+        id: p.id,
+        name: p.name,
+        summary: `${p.tagline}. ${p.problem}`,
+        repoUrl: p.repoUrl,
+        note: p.note,
+      })),
+    ...experiments.map((e) => ({ ...e, note: undefined })),
+  ]
+
   return (
-    <Section
-      id="projects"
-      eyebrow="Projects"
-      title="Tools I have built"
-      lead="Most have public code on GitHub, with a quickstart so you can try them in a few minutes."
-      tone="raised"
-    >
-      <ol className="space-y-6">
-        {githubProjects.map((p) => (
-          <li key={p.id}>
-            <Reveal>
-              <article className="card grid gap-8 p-6 sm:p-8 lg:grid-cols-2">
-                <div>
-                  <h3 className="text-xl font-semibold tracking-tight">{p.name}</h3>
-                  <p className="mt-1 text-sm font-medium text-accent">{p.tagline}</p>
-                  <p className="mt-4 text-sm leading-relaxed text-fg">{p.problem}</p>
-                  <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted marker:text-faint">
-                    {p.features.map((f) => (
-                      <li key={f}>{f}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="flex flex-col gap-5">
-                  <Preview project={p} />
-                  <ul className="flex flex-wrap gap-1.5" aria-label={`Built with, ${p.name}`}>
-                    {p.stack.map((tech) => (
-                      <li key={tech} className="chip">
-                        {tech}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium">
-                    {p.liveUrl && (
-                      <a
-                        href={p.liveUrl}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        className="text-accent hover:underline"
-                      >
-                        {p.liveLabel}
-                      </a>
-                    )}
-                    {p.repoUrl && (
-                      <a
-                        href={p.repoUrl}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        aria-label={`View ${p.name} on GitHub`}
-                        className="text-accent hover:underline"
-                      >
-                        View on GitHub
-                      </a>
-                    )}
-                    {p.note && <p className="font-normal text-muted">{p.note}</p>}
-                  </div>
-                </div>
-              </article>
-            </Reveal>
-          </li>
-        ))}
-      </ol>
-
-      <h3 className="mt-14 text-lg font-semibold tracking-tight">Other projects</h3>
-      <ul className="mt-5 grid gap-x-10 md:grid-cols-2">
-        {experiments.map((e) => (
-          <li key={e.id} className="border-t border-line py-5">
-            <a
-              href={e.repoUrl}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="text-sm font-semibold text-accent hover:underline"
-            >
-              {e.name}
-            </a>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted">{e.summary}</p>
-            <p className="mt-1.5 text-xs text-faint">{e.stack.join(', ')}</p>
-          </li>
+    <Section id="projects" title="Projects" tone="raised">
+      <ul className="grid gap-5 lg:grid-cols-3">
+        {featured.map((p) => (
+          <FeaturedCard key={p.id} project={p} />
         ))}
       </ul>
 
-      <p className="mt-6 text-sm">
-        <a
-          href={githubUrl}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="font-medium text-accent hover:underline"
-        >
-          See everything on GitHub
-        </a>
-      </p>
+      <div className="mt-8">
+        <ShowAll label={`Show all ${featured.length + rest.length} projects`}>
+          <ul className="grid gap-x-12 md:grid-cols-2">
+            {rest.map((e) => (
+              <li key={e.id} className="border-t border-line py-5">
+                <h3 className="text-base font-semibold">
+                  {e.repoUrl ? (
+                    <a
+                      href={e.repoUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="text-accent hover:underline"
+                    >
+                      {e.name}
+                    </a>
+                  ) : (
+                    e.name
+                  )}
+                </h3>
+                <p className="mt-1 text-base leading-relaxed text-muted">{e.summary}</p>
+                {e.note && <p className="mt-1 text-base text-muted">{e.note}</p>}
+              </li>
+            ))}
+          </ul>
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="mt-4 inline-block text-base font-medium text-accent hover:underline"
+          >
+            See everything on GitHub
+          </a>
+        </ShowAll>
+      </div>
     </Section>
   )
 }

@@ -10,6 +10,15 @@ export const projects: Project[] = [
   {
     id: 'agriai',
     slug: 'agriai',
+    card: {
+      name: 'AgriAI: AI pest control for rice farmers',
+      result: '31% fewer pests',
+      resultLabel: 'on average, in a 12-week field pilot across five villages',
+      points: [
+        'Cameras identify pests with 91% accuracy, and an LLM chooses the light and sound response',
+        'Funded by the Government of India and presented as first author at ICICT 2026',
+      ],
+    },
     title: 'AgriAI — Adaptive IoT–AI Pest Control with LLM Integration',
     tagline: 'A closed-loop vision + LLM control system, deployed in five villages.',
     kind: 'research',
@@ -32,7 +41,7 @@ export const projects: Project[] = [
     highlights: [
       'First author on the paper (ICICT 2026, London — Paper ID 842)',
       'Named personally in a Government of India appreciation letter',
-      'Covered by The Hindu, Times of India, Deccan Chronicle and six more outlets',
+      'Covered by The Hindu, Times of India, Deccan Chronicle and seven more outlets',
     ],
     metrics: [
       {
@@ -131,6 +140,15 @@ export const projects: Project[] = [
   {
     id: 'rag',
     slug: 'adaptive-rag',
+    card: {
+      name: 'RAG that picks the right source',
+      result: '+40% retrieval accuracy',
+      resultLabel: 'on a 200-question evaluation set',
+      points: [
+        'Sends each question to documents, structured data or both',
+        'Answers from the index in under a second, and is retested on every index change',
+      ],
+    },
     title: 'Adaptive Multi-Index RAG System',
     tagline: 'Semantic routing between a dense vector store and structured SQL metadata.',
     kind: 'ai-system',

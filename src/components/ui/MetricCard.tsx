@@ -17,7 +17,7 @@ export function MetricCard({ metric, compact = false }: { metric: Metric; compac
           {metric.value}
         </span>
         {metric.measured === false && (
-          <span className="rounded bg-raised px-1.5 py-0.5 font-mono text-[0.6rem] uppercase tracking-wide text-faint">
+          <span className="rounded bg-raised px-1.5 py-0.5 font-mono text-xs uppercase tracking-wide text-faint">
             illustrative
           </span>
         )}

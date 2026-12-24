@@ -127,10 +127,10 @@ export function McpFlow() {
         {scenario.steps.map((step, i) => (
           <li key={step.label} className={`rounded-lg border p-3 ${ACTOR_STYLE[step.actor]}`}>
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="font-mono text-[0.65rem] text-faint">
+              <span className="font-mono text-xs text-faint">
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <span className="font-mono text-[0.65rem] uppercase tracking-wider text-faint">
+              <span className="font-mono text-xs uppercase tracking-wider text-faint">
                 {ACTOR_LABEL[step.actor]}
               </span>
               <code className="font-mono text-xs font-medium text-fg">{step.label}</code>
