@@ -55,15 +55,15 @@ export const timeline: TimelineEvent[] = [
     order: 202207,
     track: 'work',
     title: 'Data Platform Engineer, Charter Communications',
-    detail: 'AWS, Snowflake, EMR and Terraform — 30% lower cloud spend, 20% shorter runtimes',
+    detail: 'Next-Best-Action model and ML features — 30% fewer manual business reviews',
   },
   {
     id: 'patents',
     date: 'Aug 2023',
     order: 202308,
     track: 'research',
-    title: 'Two patents filed — biomedical imaging',
-    detail: 'Real-time image analysis and 3D reconstruction, via Andhra University. Both approved.',
+    title: 'Two patent applications filed, biomedical imaging',
+    detail: 'Real-time image analysis and 3D reconstruction, via Andhra University. Both published in the Indian Patent Office Journal.',
   },
   {
     id: 'phd',
@@ -79,7 +79,7 @@ export const timeline: TimelineEvent[] = [
     order: 202402,
     track: 'work',
     title: 'AI / Data Platform Engineer, Elevance Health',
-    detail: 'Owned a healthcare platform end to end — 60% fewer release defects',
+    detail: 'Production generative AI for healthcare claims: QLoRA fine-tuning, RAG and LLM evaluation',
   },
   {
     id: 'scopus',
@@ -118,8 +118,8 @@ export const timeline: TimelineEvent[] = [
   },
   {
     id: 'icict',
-    date: '2026',
-    order: 202605,
+    date: '24–27 Feb 2026',
+    order: 202602,
     track: 'research',
     title: 'AgriAI paper presented at ICICT 2026, London',
     detail: 'First author. Paper ID 842.',

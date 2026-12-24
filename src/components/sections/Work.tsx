@@ -78,9 +78,9 @@ export function Work() {
   return (
     <Section
       id="work"
-      eyebrow="Selected work"
-      title="Systems I built end to end"
-      lead="Each one links to a deeper write-up covering the architecture, the trade-offs, and how it was evaluated."
+      eyebrow="Case studies"
+      title="How the larger systems work"
+      lead="Longer write-ups of systems whose code is not public: the architecture, the trade-offs, and the results where they were measured."
     >
       <div className="grid gap-5 lg:grid-cols-2">
         {projects.map((project, i) => (

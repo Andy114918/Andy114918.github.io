@@ -28,7 +28,7 @@ export function CaseStudy() {
   useEffect(() => {
     if (project) document.title = `${project.title} — Anirudh Edupuganti`
     return () => {
-      document.title = 'Anirudh Edupuganti — AI & Data Platform Engineer'
+      document.title = 'Anirudh Edupuganti — AI Engineer'
     }
   }, [project])
 

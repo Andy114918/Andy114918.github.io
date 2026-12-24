@@ -5,6 +5,7 @@ const LINKS = [
   { label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
   { label: 'Phone', value: profile.phone, href: `tel:${profile.phone.replace(/[^+\d]/g, '')}` },
   { label: 'LinkedIn', value: 'anirudh-edupuganti', href: profile.linkedin, external: true },
+  { label: 'GitHub', value: 'Andy114918', href: profile.github, external: true },
 ]
 
 export function Contact() {

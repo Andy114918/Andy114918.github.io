@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { projects } from '@/content/projects'
 import { profile } from '@/content/profile'
+import { githubProjects } from '@/content/github'
 import { NAV_SECTIONS } from './Nav'
 
 export interface PaletteItem {
@@ -50,6 +51,22 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         keywords: `${p.tagline} ${p.stack.join(' ')}`,
         run: () => navigate(`/case/${p.slug}`),
       })),
+      ...githubProjects
+        .filter((p) => p.repoUrl)
+        .map((p) => ({
+          id: `github-${p.id}`,
+          label: p.name,
+          group: 'GitHub',
+          keywords: `${p.tagline} ${p.stack.join(' ')}`,
+          run: () => window.open(p.repoUrl, '_blank', 'noopener'),
+        })),
+      {
+        id: 'action-resume',
+        label: 'Download resume (PDF)',
+        group: 'Actions',
+        keywords: 'cv pdf',
+        run: () => window.open(profile.resumePdf, '_blank', 'noopener'),
+      },
       {
         id: 'action-email',
         label: `Email ${profile.email}`,

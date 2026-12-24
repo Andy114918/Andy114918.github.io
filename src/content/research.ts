@@ -4,7 +4,7 @@ export const publications: Publication[] = [
   {
     id: 'agri-paper',
     title: 'Adaptive IoT–AI Pest Control System with LLM Integration',
-    venue: 'ICICT 2026, London, UK',
+    venue: 'ICICT 2026, London, UK (24–27 February 2026)',
     detail:
       'Paper ID 842. Edge YOLOv8n detection combined with LLM-driven, weather-aware deterrence ' +
       'control, piloted across five villages with over 1,000 farmers engaged.',
@@ -44,7 +44,7 @@ export const patents: Patent[] = [
     published: '3 November 2023',
     journal: 'The Patent Office Journal No. 44/2023',
     applicant: 'Andhra University',
-    status: 'Approved',
+    status: 'Published application',
     abstract:
       'Real-time biomedical image analysis integrating AI and ML across imaging modalities, using ' +
       'parallel computing for instantaneous analysis, with cloud compatibility and adaptability to ' +
@@ -59,7 +59,7 @@ export const patents: Patent[] = [
     published: '8 September 2023',
     journal: 'The Patent Office Journal No. 36/2023',
     applicant: 'Andhra University',
-    status: 'Approved',
+    status: 'Published application',
     abstract:
       'High-definition 3D reconstruction from multiple imaging modalities using adaptive filtering ' +
       'to mitigate distortion, with AI-driven enhancement and reconstructions tailored to ' +

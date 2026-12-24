@@ -7,7 +7,7 @@ export function Footer() {
         <div>
           <p className="font-mono text-sm font-medium">{profile.name}</p>
           <p className="mt-1 text-xs text-muted">
-            {profile.location} · Open to Data, AI and Gen AI engineering roles
+            {profile.location} · Open to AI, Gen AI and Data Engineering roles
           </p>
         </div>
 
@@ -23,6 +23,17 @@ export function Footer() {
           >
             LinkedIn
           </a>
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="link-underline hover:text-fg"
+          >
+            GitHub
+          </a>
+          <a href={profile.resumePdf} download className="link-underline hover:text-fg">
+            Resume
+          </a>
         </div>
       </div>
 
@@ -30,7 +41,7 @@ export function Footer() {
         <div className="shell py-4">
           <p className="text-[0.7rem] leading-relaxed text-faint">
             Every figure on this site is traceable to a primary source — the resume, the published
-            paper, a patent publication, press coverage, or the government letter. Sources are
+            paper, a patent publication, a GitHub repository, press coverage, or the government letter. Sources are
             labelled inline.
           </p>
         </div>

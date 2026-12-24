@@ -80,17 +80,16 @@ describe('roleBullets', () => {
     for (const role of roles) {
       for (const lens of LENSES) {
         const selected = roleBullets(role, lens)
-        const expected = role.bullets.filter((b) => b.lenses.includes(lens)).map((b) => b.text)
+        const expected = role.bullets.filter((b) => b.lenses.includes(lens))
         expect(selected).toEqual(expected)
       }
     }
   })
 
-  it('genuinely narrows the read — the data lens differs from gen AI somewhere', () => {
-    const differs = roles.some(
-      (r) => roleBullets(r, 'data').length !== roleBullets(r, 'genai').length
-    )
-    expect(differs).toBe(true)
+  it('shows the full resume history under every lens', () => {
+    for (const lens of LENSES) {
+      for (const r of roles) expect(roleBullets(r, lens)).toHaveLength(r.bullets.length)
+    }
   })
 })
 
@@ -110,11 +109,9 @@ describe('sortedSkillGroups', () => {
     for (const g of sortedSkillGroups(lens)) expect(g.relevance[lens]).toBeGreaterThan(0)
   })
 
-  it('hides pure-LLM tooling from the data lens but shows it to gen AI', () => {
-    const dataIds = sortedSkillGroups('data').map((g) => g.id)
-    const genaiIds = sortedSkillGroups('genai').map((g) => g.id)
-    expect(dataIds).not.toContain('llm-eval')
-    expect(genaiIds).toContain('llm-eval')
+  it('leads with AI for gen AI and with data for the data lens', () => {
+    expect(sortedSkillGroups('data')[0]?.id).toBe('data')
+    expect(sortedSkillGroups('genai')[0]?.id).toBe('ai-ml')
   })
 
   it('leads the data lens with a top-relevance data group', () => {

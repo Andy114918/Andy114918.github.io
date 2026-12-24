@@ -53,6 +53,8 @@ export interface Metric {
 }
 
 export interface Bullet {
+  /** Two or three words that say what the bullet is about. */
+  label?: string
   text: string
   lenses: Lens[]
 }
@@ -61,6 +63,9 @@ export interface Role {
   id: string
   title: string
   company: string
+  industry?: string
+  /** Internships before the main roles; shown in a compact list. */
+  early?: boolean
   location: string
   period: string
   summary: string
@@ -104,6 +109,7 @@ export interface Skill {
 export interface SkillGroup {
   id: string
   name: string
+  summary: string
   /** Relevance 0–3 per lens; drives ordering and emphasis. */
   relevance: Record<Lens, number>
   skills: Skill[]
@@ -142,14 +148,6 @@ export interface Patent {
   status: string
   abstract: string
   image: string
-}
-
-export interface CredentialGroup {
-  id: string
-  name: string
-  issuer: string
-  items: string[]
-  featured?: boolean
 }
 
 export type TimelineTrack = 'work' | 'research' | 'recognition' | 'education'
