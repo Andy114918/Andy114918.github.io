@@ -147,27 +147,6 @@ export const experiments: Experiment[] = [
     repoUrl: `${GH}/Restaurant-Agent-Repo`,
   },
   {
-    id: 'speech-generator',
-    name: 'Speech generator',
-    summary: 'Writes a title and a 350-word speech from a topic, using two chained prompts.',
-    stack: ['Streamlit', 'LangChain', 'OpenAI'],
-    repoUrl: `${GH}/speech_generator`,
-  },
-  {
-    id: 'travel-guide',
-    name: 'Travel guide',
-    summary: 'Builds a short city guide from a destination, month, language and budget.',
-    stack: ['Streamlit', 'LangChain', 'OpenAI'],
-    repoUrl: `${GH}/travelapp_demo`,
-  },
-  {
-    id: 'cuisine',
-    name: 'Cuisine finder',
-    summary: 'Small prompt experiment that suggests a country’s best-known food.',
-    stack: ['Streamlit', 'LangChain', 'OpenAI'],
-    repoUrl: `${GH}/crusine`,
-  },
-  {
     id: 'portfolio',
     name: 'This website',
     summary: 'The source of the page you are reading, tested and deployed on every change.',
