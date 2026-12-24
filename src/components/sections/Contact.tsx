@@ -18,7 +18,24 @@ export function Contact() {
       >
         {profile.email}
       </a>
-      <dl className="mt-6 flex flex-col gap-x-12 gap-y-4 sm:flex-row">
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <a
+          href={`mailto:${profile.email}`}
+          className="rounded-lg bg-accent px-5 py-3 text-base font-semibold text-accent-fg
+                     transition-opacity hover:opacity-90"
+        >
+          Email me
+        </a>
+        <a
+          href={profile.resumePdf}
+          download
+          className="rounded-lg border border-line bg-surface px-5 py-3 text-base font-medium text-fg
+                     transition-colors hover:border-accent"
+        >
+          Download resume
+        </a>
+      </div>
+      <dl className="mt-8 flex flex-col gap-x-12 gap-y-4 sm:flex-row">
         {LINKS.map((link) => (
           <div key={link.label}>
             <dt className="text-base text-muted">{link.label}</dt>

@@ -74,6 +74,14 @@ describe('show all', () => {
     expect(screen.getByText('Patents')).toBeInTheDocument()
   })
 
+  it('offers an email button in the contact section', () => {
+    mount(<Contact />)
+    expect(screen.getByRole('link', { name: 'Email me' })).toHaveAttribute(
+      'href',
+      expect.stringMatching(/^mailto:/)
+    )
+  })
+
   it('features three projects and two case studies', () => {
     mount(<GithubProjects />)
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(3)
