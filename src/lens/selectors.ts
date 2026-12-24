@@ -1,7 +1,7 @@
 import { roles } from '@/content/experience'
 import { projects } from '@/content/projects'
 import { skillGroups } from '@/content/skills'
-import type { Lens, Metric, Project, Role, SkillGroup } from '@/content/types'
+import type { Bullet, Lens, Metric, Project, Role, SkillGroup } from '@/content/types'
 
 /**
  * Which metrics lead the impact strip, per lens, in order.
@@ -11,9 +11,9 @@ import type { Lens, Metric, Project, Role, SkillGroup } from '@/content/types'
  * that and testable — a scoring heuristic would just hide the decision.
  */
 export const HERO_METRIC_IDS: Record<Lens, string[]> = {
-  data: ['kvk-migration', 'kvk-latency', 'charter-spend', 'elevance-defects'],
-  ai: ['agri-detection', 'rag-accuracy', 'agri-reduction', 'agri-latency'],
-  genai: ['rag-accuracy', 'rag-golden', 'agri-latency', 'agri-reduction'],
+  data: ['kvk-migration', 'kvk-latency', 'charter-nba', 'elevance-sql'],
+  ai: ['elevance-sql', 'elevance-requests', 'charter-nba', 'rag-accuracy'],
+  genai: ['elevance-sql', 'elevance-rework', 'rag-accuracy', 'agri-detection'],
 }
 
 /** Every metric defined anywhere in the content layer. */
@@ -42,9 +42,9 @@ export function sortedProjects(lens: Lens): Project[] {
     .sort((a, b) => b.weight[lens] - a.weight[lens])
 }
 
-/** Only the bullets tagged for this lens — a shorter, sharper read per track. */
-export function roleBullets(role: Role, lens: Lens): string[] {
-  return role.bullets.filter((b) => b.lenses.includes(lens)).map((b) => b.text)
+/** Only the bullets tagged for this lens. */
+export function roleBullets(role: Role, lens: Lens): Bullet[] {
+  return role.bullets.filter((b) => b.lenses.includes(lens))
 }
 
 /** Roles that have at least one bullet for this lens. */

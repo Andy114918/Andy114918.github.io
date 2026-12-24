@@ -1,11 +1,10 @@
-import { Reveal, Section } from '@/components/ui/primitives'
+import { Section } from '@/components/ui/primitives'
 import { useLens } from '@/lens/LensContext'
-import { isPrimaryGroup, sortedSkillGroups } from '@/lens/selectors'
+import { sortedSkillGroups } from '@/lens/selectors'
 
 /**
- * No percentage bars anywhere. A self-assigned "Python 95%" is unfalsifiable
- * and experienced reviewers discount it; "Apache Spark — EMR at Charter" is a
- * claim someone can actually check, so provenance is shown instead.
+ * No percentage bars. Skills with a known place of use are listed with it;
+ * the rest are plain chips underneath.
  */
 export function Skills() {
   const { lens } = useLens()
@@ -15,42 +14,36 @@ export function Skills() {
     <Section
       id="skills"
       eyebrow="Skills"
-      title="Tools, and where they were used"
-      lead="Where a tool was used in production, the place is named — a skill list without provenance is just a word cloud."
+      title="What I work with, and where I used it"
+      tone="raised"
     >
-      <div className="grid gap-4 md:grid-cols-2">
-        {groups.map((group, i) => {
-          const primary = isPrimaryGroup(group, lens)
+      <div className="divide-y divide-line border-y border-line">
+        {groups.map((group) => {
+          const used = group.skills.filter((s) => s.provenance)
+          const rest = group.skills.filter((s) => !s.provenance)
           return (
-            <Reveal key={group.id} delay={i * 0.03}>
-              <div
-                className={`card h-full p-5 ${
-                  primary ? 'border-accent/40' : 'opacity-80 hover:opacity-100'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-sm font-semibold tracking-tight">{group.name}</h3>
-                  {primary && (
-                    <span className="shrink-0 font-mono text-[0.6rem] uppercase tracking-wider text-accent">
-                      core
-                    </span>
-                  )}
-                </div>
-
-                <ul className="mt-4 space-y-2">
-                  {group.skills.map((skill) => (
-                    <li key={skill.name} className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                      <span className="text-sm text-fg">{skill.name}</span>
-                      {skill.provenance && (
-                        <span className="font-mono text-[0.65rem] text-faint">
-                          {skill.provenance}
-                        </span>
-                      )}
+            <div key={group.id} className="grid gap-x-10 gap-y-5 py-8 lg:grid-cols-[17rem_1fr]">
+              <div>
+                <h3 className="text-lg font-semibold tracking-tight">{group.name}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">{group.summary}</p>
+              </div>
+              <div>
+                <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+                  {used.map((skill) => (
+                    <li key={skill.name}>
+                      <p className="text-sm font-semibold text-fg">{skill.name}</p>
+                      <p className="mt-0.5 text-sm text-muted">{skill.provenance}</p>
                     </li>
                   ))}
                 </ul>
+                {rest.length > 0 && (
+                  <p className="mt-5 text-sm text-muted">
+                    <span className="font-semibold text-fg">Also: </span>
+                    {rest.map((s) => s.name).join(', ')}
+                  </p>
+                )}
               </div>
-            </Reveal>
+            </div>
           )
         })}
       </div>

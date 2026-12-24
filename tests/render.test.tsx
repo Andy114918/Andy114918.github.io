@@ -8,14 +8,14 @@ import { Hero } from '@/components/sections/Hero'
 import { Impact } from '@/components/sections/Impact'
 import { Work } from '@/components/sections/Work'
 import { FieldResults } from '@/components/sections/FieldResults'
-import { Systems } from '@/components/sections/Systems'
+import { GithubProjects } from '@/components/sections/GithubProjects'
 import { Experience } from '@/components/sections/Experience'
 import { Journey } from '@/components/sections/Journey'
 import { Research } from '@/components/sections/Research'
 import { Press } from '@/components/sections/Press'
 import { Community } from '@/components/sections/Community'
 import { Skills } from '@/components/sections/Skills'
-import { Credentials } from '@/components/sections/Credentials'
+import { Credentials, Education } from '@/components/sections/Credentials'
 import { Contact } from '@/components/sections/Contact'
 import { Nav } from '@/components/layout/Nav'
 import { Footer } from '@/components/layout/Footer'
@@ -48,16 +48,17 @@ describe('every section renders with its heading', () => {
   const cases: Array<[string, ReactElement, string | RegExp]> = [
     ['Hero', <Hero />, 'Anirudh Edupuganti'],
     ['Impact', <Impact />, 'Selected impact'],
-    ['Work', <Work />, 'Systems I built end to end'],
+    ['Work', <Work />, 'How the larger systems work'],
     ['FieldResults', <FieldResults />, 'AgriAI in the field'],
-    ['Systems', <Systems />, 'The architecture, not the buzzwords'],
-    ['Experience', <Experience />, 'Five years shipping to production'],
+    ['GithubProjects', <GithubProjects />, 'Tools I have built'],
+    ['Experience', <Experience />, 'Where I have worked and what I built'],
     ['Journey', <Journey />, 'Research alongside the day job'],
     ['Research', <Research />, 'Original work, independently recognised'],
     ['Press', <Press />, 'Covered by ten outlets'],
     ['Community', <Community />, 'Outside the work'],
-    ['Skills', <Skills />, 'Tools, and where they were used'],
-    ['Credentials', <Credentials />, 'Formal grounding'],
+    ['Skills', <Skills />, 'What I work with, and where I used it'],
+    ['Education', <Education />, 'Degrees'],
+    ['Credentials', <Credentials />, /certificates, and what each one covers/],
     ['Contact', <Contact />, /Open to Data, AI and Gen AI/],
   ]
 
@@ -71,7 +72,7 @@ describe('layout chrome', () => {
   it('renders the nav with its section links and no role tabs', () => {
     mount(<Nav theme="dark" onToggleTheme={() => {}} onOpenPalette={() => {}} />)
     expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Work' })).toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: 'Projects' })[0]).toBeInTheDocument()
     expect(screen.queryByRole('radiogroup')).not.toBeInTheDocument()
   })
 
@@ -79,6 +80,8 @@ describe('layout chrome', () => {
     mount(<Footer />)
     expect(screen.getByRole('link', { name: 'Email' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'LinkedIn' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'GitHub' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Resume' })).toHaveAttribute('download')
   })
 
   it('renders nothing when the command palette is closed', () => {

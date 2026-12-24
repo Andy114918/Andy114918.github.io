@@ -6,6 +6,8 @@ export const profile = {
   email: 'anirudh1.edupuganti@gmail.com',
   phone: '+1 331-529-2780',
   linkedin: 'https://www.linkedin.com/in/anirudh-edupuganti-3a7a7827b/',
+  github: 'https://github.com/Andy114918',
+  resumePdf: '/Anirudh_Edupuganti_Resume.pdf',
   siteUrl: 'https://andy114918.github.io',
   photo: '/media/anirudh.webp',
 } as const
@@ -13,39 +15,32 @@ export const profile = {
 /** Shown under the name — changes with the selected lens. */
 export const headline: Record<Lens, string> = {
   data: 'Data Platform Engineer',
-  ai: 'AI & Data Platform Engineer',
-  genai: 'Gen AI & Agent Engineer',
+  ai: 'AI Engineer',
+  genai: 'Generative AI Engineer',
 }
 
 /**
  * The 20-second pitch. Each version is assembled only from claims that appear
- * in the resume, the published paper, or the government letter.
+ * in the resume or on GitHub.
  */
 export const pitch: Record<Lens, string> = {
   data:
-    'Five years building production data platforms across AWS, Azure and GCP — a 5 TB ' +
-    'zero-downtime Synapse migration, Databricks and Snowflake pipelines, an ML feature store, ' +
-    'and multi-cloud infrastructure as code — in healthcare, telecom and pharma.',
+    'I build data platforms and pipelines on Databricks, Snowflake, AWS and Azure, with five years ' +
+    'of experience across healthcare, telecommunications and pharmaceuticals.',
   ai:
-    'I build the pipelines that feed models and the systems that serve them. Five years of ' +
-    'production data engineering across three clouds, plus RAG, MCP and multi-agent systems ' +
-    'carried from proof of concept to deployed service — including a QLoRA-fine-tuned ' +
-    'text-to-SQL model with its own evaluation set and hallucination guardrails.',
+    'I build production AI for regulated healthcare: fine-tuned LLMs, RAG systems and the checks ' +
+    'that keep them safe and accurate. Five years of experience across healthcare, ' +
+    'telecommunications and pharmaceuticals.',
   genai:
-    'RAG pipelines, MCP servers and LangGraph multi-agent orchestration, built on five years of ' +
-    'production data infrastructure. I care most about the part most demos skip: golden sets, ' +
-    'RAGAS and LLM-as-a-judge regression checks, distributed tracing, and cost accounting.',
+    'I build production generative AI for regulated healthcare: RAG, fine-tuned LLMs, evaluation ' +
+    'and MCP tools, on top of five years of AI and data engineering.',
 }
 
 /** One line of context under the pitch, per lens. */
 export const subPitch: Record<Lens, string> = {
-  data: 'Currently a PhD candidate in Computer Science. Patent holder and published researcher.',
-  ai:
-    'PhD candidate, two granted patents, and first author on a field-deployed IoT–AI system ' +
-    'funded by the Government of India.',
-  genai:
-    'PhD candidate. I wrote a book on AI for non-technical readers, and shipped an LLM-driven ' +
-    'control system now running in five villages.',
+  data: 'Currently at Elevance Health. PhD candidate in Computer Science and published researcher.',
+  ai: 'Currently at Elevance Health. PhD candidate in Computer Science and published researcher.',
+  genai: 'Currently at Elevance Health. PhD candidate in Computer Science and published researcher.',
 }
 
-export const availability = 'Open to Data Engineer, AI Engineer and Gen AI Engineer roles'
+export const availability = 'Open to AI Engineer, Gen AI Engineer and Data Engineer roles'

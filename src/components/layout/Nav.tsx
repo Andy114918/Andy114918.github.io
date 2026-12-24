@@ -4,11 +4,12 @@ import type { Theme } from '@/lib/theme'
 import { ThemeToggle } from './ThemeToggle'
 
 export const NAV_SECTIONS = [
-  { id: 'work', label: 'Work' },
   { id: 'experience', label: 'Experience' },
-  { id: 'research', label: 'Research' },
-  { id: 'press', label: 'Press' },
+  { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
+  { id: 'education', label: 'Education' },
+  { id: 'certifications', label: 'Certifications' },
+  { id: 'research', label: 'Research' },
   { id: 'contact', label: 'Contact' },
 ] as const
 
@@ -64,6 +65,19 @@ export function Nav({ theme, onToggleTheme, onOpenPalette }: NavProps) {
           </button>
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         </div>
+      </nav>
+
+      {/* Below lg the links sit in their own scrollable row. */}
+      <nav className="border-t border-line lg:hidden" aria-label="Sections">
+        <ul className="shell flex gap-5 overflow-x-auto">
+          {NAV_SECTIONS.map((s) => (
+            <li key={s.id} className="shrink-0">
+              <a href={href(s.id)} className="block py-3 text-sm text-muted hover:text-fg">
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </nav>
     </header>
   )

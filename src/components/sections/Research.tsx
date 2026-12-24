@@ -9,7 +9,7 @@ export function Research() {
       id="research"
       eyebrow="Research, patents & writing"
       title="Original work, independently recognised"
-      lead="Two granted patents, a first-authored conference paper, a Scopus-indexed publication, a book, and a letter from the Government of India naming the contribution."
+      lead="Two published patent applications, a first-authored conference paper, a Scopus-indexed publication, a book, and a letter from the Government of India naming the contribution."
     >
       {letter && (
         <div className="rounded-xl border border-accent/40 bg-accent/[0.04] p-6">

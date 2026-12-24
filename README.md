@@ -1,6 +1,6 @@
 # andy114918.github.io
 
-Personal portfolio for **Anirudh Edupuganti** — Data / AI / Gen AI engineering.
+Personal portfolio for **Anirudh Edupuganti** — AI Engineer building production GenAI for regulated healthcare.
 
 **[Open the live site →](https://andy114918.github.io)**
 
@@ -74,7 +74,7 @@ tests/          Content integrity, lens logic, component rendering
 the app, which restores the route before the router mounts.
 
 **Role framing.** The page adapts to `?lens=data`, `?lens=ai` (default) or `?lens=genai`,
-changing the headline, the four lead metrics, project order, which experience bullets show, and
+changing the headline, the four lead metrics, case-study order and
 skill ordering. There is no visible control and nothing is persisted — a plain visit is always
 identical, while a link shared as `?lens=data` arrives pre-tailored.
 

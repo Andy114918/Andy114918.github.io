@@ -8,7 +8,7 @@ import { useLens } from '@/lens/LensContext'
  * track the reader came for.
  */
 const PROOF = [
-  { value: '2', label: 'granted patents', detail: 'Biomedical imaging, Andhra University' },
+  { value: '2', label: 'patent applications', detail: 'Biomedical imaging, published in India' },
   { value: '1st', label: 'author, ICICT 2026', detail: 'Adaptive IoT–AI Pest Control with LLM' },
   { value: '10', label: 'press features', detail: 'The Hindu, Times of India, Deccan Chronicle' },
 ]
@@ -75,11 +75,21 @@ export function Hero() {
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
-                href={`mailto:${profile.email}`}
+                href={profile.resumePdf}
+                download
                 className="rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-accent-fg
                            transition-opacity hover:opacity-90"
               >
-                Get in touch
+                Download resume
+              </a>
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium
+                           text-fg transition-colors hover:border-accent"
+              >
+                GitHub
               </a>
               <a
                 href={profile.linkedin}
@@ -89,6 +99,13 @@ export function Hero() {
                            text-fg transition-colors hover:border-accent"
               >
                 LinkedIn
+              </a>
+              <a
+                href={`mailto:${profile.email}`}
+                className="rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium
+                           text-fg transition-colors hover:border-accent"
+              >
+                Email
               </a>
             </div>
           </div>

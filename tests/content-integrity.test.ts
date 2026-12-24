@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { roles } from '@/content/experience'
 import { projects, projectsBySlug } from '@/content/projects'
 import { skillGroups } from '@/content/skills'
-import { credentialGroups } from '@/content/credentials'
+import { certificateGroups } from '@/content/credentials'
+import { experiments, githubProjects } from '@/content/github'
+import { existsSync } from 'node:fs'
+import { profile } from '@/content/profile'
 import { pressItems } from '@/content/press'
 import { patents, publications, community, recognition } from '@/content/research'
 import { timeline } from '@/content/timeline'
@@ -160,12 +163,32 @@ describe('research and credentials', () => {
     expect(new Set(publications.map((p) => p.id)).size).toBe(publications.length)
     expect(new Set(patents.map((p) => p.id)).size).toBe(patents.length)
     expect(new Set(community.map((c) => c.id)).size).toBe(community.length)
-    expect(new Set(credentialGroups.map((c) => c.id)).size).toBe(credentialGroups.length)
+    const certs = certificateGroups.flatMap((g) => g.certificates.map((c) => c.id))
+    expect(new Set(certs).size).toBe(certs.length)
     expect(new Set(pressItems.map((p) => p.id)).size).toBe(pressItems.length)
   })
 
-  it('gives every credential group at least one item', () => {
-    for (const g of credentialGroups) expect(g.items.length, g.id).toBeGreaterThan(0)
+  it('ships both images for every certificate, plus a description', () => {
+    for (const c of certificateGroups.flatMap((g) => g.certificates)) {
+      expect(existsSync(`public/media/certificates/${c.image}.webp`), c.id).toBe(true)
+      expect(existsSync(`public/media/certificates/${c.image}-thumb.webp`), c.id).toBe(true)
+      expect(c.covers.length, c.id).toBeGreaterThan(20)
+    }
+  })
+})
+
+describe('github projects and resume', () => {
+  it('has a link or a note, and an image or a tool list, for every project', () => {
+    for (const p of githubProjects) {
+      expect(Boolean(p.repoUrl ?? p.note), p.id).toBe(true)
+      if (p.image) expect(existsSync(`public${p.image}`), p.id).toBe(true)
+      else expect(p.tools?.length, p.id).toBeGreaterThan(0)
+    }
+    for (const e of experiments) expect(e.repoUrl).toMatch(/^https:\/\/github\.com\/Andy114918\//)
+  })
+
+  it('ships the downloadable resume', () => {
+    expect(existsSync(`public${profile.resumePdf}`)).toBe(true)
   })
 })
 
