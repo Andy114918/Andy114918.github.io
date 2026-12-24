@@ -79,7 +79,10 @@ export function Nav({ theme, onToggleTheme, onOpenPalette }: NavProps) {
       </nav>
 
       {menuOpen && (
-        <ul id="mobile-menu" className="shell border-t border-line pb-4 pt-2 lg:hidden">
+        <ul
+          id="mobile-menu"
+          className="shell absolute inset-x-0 top-full border-y border-line bg-bg pb-4 pt-2 shadow-lg lg:hidden"
+        >
           {NAV_SECTIONS.map((s) => (
             <li key={s.id}>
               <a

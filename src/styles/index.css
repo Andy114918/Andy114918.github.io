@@ -37,7 +37,7 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    /* Jumps are instant: a long animated scroll shows headings cut off by the nav. */
     /* Sticky header is 4rem; without this an anchor jump hides the heading. */
     scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;

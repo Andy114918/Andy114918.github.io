@@ -181,6 +181,8 @@ describe('github projects and resume', () => {
   it('has a link or a note for every project', () => {
     for (const p of githubProjects) {
       expect(Boolean(p.repoUrl ?? p.note), p.id).toBe(true)
+      const d = p.featured?.diagram
+      if (d?.kind === 'image') expect(existsSync(`public${d.src}`), p.id).toBe(true)
     }
     for (const e of experiments) expect(e.repoUrl).toMatch(/^https:\/\/github\.com\/Andy114918\//)
   })

@@ -49,6 +49,8 @@ export interface Metric {
   source: Source
   sourceNote: string
   lenses: Lens[]
+  /** Used in the hero strip only, where its role card already says it. */
+  heroOnly?: boolean
   measured?: boolean
 }
 

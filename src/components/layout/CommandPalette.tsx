@@ -32,7 +32,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       // Let the route commit before scrolling, otherwise the target does not
       // exist yet when coming from a case-study page.
       requestAnimationFrame(() => {
-        document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' })
+        document.getElementById(hash)?.scrollIntoView()
       })
     }
 

@@ -6,7 +6,7 @@
  */
 export type Diagram =
   | { kind: 'flow'; steps: { title: string; detail: string }[]; label: string }
-  | { kind: 'match'; heading: string; rows: { from: string; to: string }[]; label: string }
+  | { kind: 'image'; src: string; label: string }
 
 export interface GithubProject {
   id: string
@@ -119,14 +119,9 @@ export const githubProjects: GithubProject[] = [
         'Covers 119 everyday tasks and 17 job roles with worked projects',
       ],
       diagram: {
-        kind: 'match',
-        label: 'Example comparison from Cloud Atlas',
-        heading: 'Data warehouse',
-        rows: [
-          { from: 'Google Cloud', to: 'BigQuery' },
-          { from: 'AWS', to: 'Amazon Redshift' },
-          { from: 'Azure', to: 'Microsoft Fabric' },
-        ],
+        kind: 'image',
+        src: '/media/projects/cloud-atlas-map.webp',
+        label: 'Cloud Atlas map of Google Cloud, with 14 color-coded service categories',
       },
     },
     tagline: 'One place to look up any Google Cloud, AWS or Azure service',
