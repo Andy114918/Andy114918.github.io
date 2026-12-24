@@ -53,6 +53,8 @@ export interface Metric {
 }
 
 export interface Bullet {
+  /** Shown on the page in addition to the role's results. */
+  extra?: boolean
   /** Two or three words that say what the bullet is about. */
   label?: string
   text: string
@@ -98,6 +100,8 @@ export interface Project {
   repoUrl?: string
   paperUrl?: string
   highlights: string[]
+  /** Set on the case studies featured on the home page. */
+  card?: { name: string; result: string; resultLabel: string; points: [string, string] }
 }
 
 export interface Skill {

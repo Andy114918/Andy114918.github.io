@@ -61,13 +61,13 @@ export function Timeline() {
                           ring-bg ${TRACK_DOT[e.track]}`}
             />
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <p className="font-mono text-xs text-faint">{e.date}</p>
-              <span className="font-mono text-[0.6rem] uppercase tracking-wider text-faint">
+              <p className="text-sm text-muted">{e.date}</p>
+              <span className="font-mono text-xs uppercase tracking-wider text-faint">
                 {TRACK_LABEL[e.track]}
               </span>
             </div>
             <h3 className="mt-1 text-sm font-semibold tracking-tight text-fg">{e.title}</h3>
-            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-muted">{e.detail}</p>
+            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted">{e.detail}</p>
           </li>
         ))}
       </ol>

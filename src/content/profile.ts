@@ -12,35 +12,25 @@ export const profile = {
   photo: '/media/anirudh.webp',
 } as const
 
-/** Shown under the name — changes with the selected lens. */
+/** Shown under the name; changes with the selected lens. */
 export const headline: Record<Lens, string> = {
-  data: 'Data Platform Engineer',
-  ai: 'AI Engineer',
-  genai: 'Generative AI Engineer',
+  data: 'Data and AI platforms for regulated healthcare',
+  ai: 'AI Engineer for regulated healthcare',
+  genai: 'Generative AI for regulated healthcare',
 }
 
-/**
- * The 20-second pitch. Each version is assembled only from claims that appear
- * in the resume or on GitHub.
- */
+/** Two sentences, assembled only from claims that appear in the resume. */
 export const pitch: Record<Lens, string> = {
   data:
-    'I build data platforms and pipelines on Databricks, Snowflake, AWS and Azure, with five years ' +
-    'of experience across healthcare, telecommunications and pharmaceuticals.',
+    'I build the data platforms that production AI runs on, with the controls that HIPAA-protected ' +
+    'data needs. Five years across healthcare, telecom and pharma, now at Elevance Health.',
   ai:
-    'I build production AI for regulated healthcare: fine-tuned LLMs, RAG systems and the checks ' +
-    'that keep them safe and accurate. Five years of experience across healthcare, ' +
-    'telecommunications and pharmaceuticals.',
+    'I build production AI for healthcare claims: fine-tuned LLMs, RAG, and the controls that ' +
+    'HIPAA-protected data needs. Five years across healthcare, telecom and pharma, now at Elevance Health.',
   genai:
-    'I build production generative AI for regulated healthcare: RAG, fine-tuned LLMs, evaluation ' +
-    'and MCP tools, on top of five years of AI and data engineering.',
+    'I build production generative AI for healthcare claims: RAG, fine-tuned LLMs, and the evaluation ' +
+    'that keeps them accurate. Five years across healthcare, telecom and pharma, now at Elevance Health.',
 }
 
-/** One line of context under the pitch, per lens. */
-export const subPitch: Record<Lens, string> = {
-  data: 'Currently at Elevance Health. PhD candidate in Computer Science and published researcher.',
-  ai: 'Currently at Elevance Health. PhD candidate in Computer Science and published researcher.',
-  genai: 'Currently at Elevance Health. PhD candidate in Computer Science and published researcher.',
-}
-
-export const availability = 'Open to AI Engineer, Gen AI Engineer and Data Engineer roles'
+/** States the target level. It is not a claim about a title already held. */
+export const availability = 'Open to Staff-level AI engineering roles in regulated healthcare'

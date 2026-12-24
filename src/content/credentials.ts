@@ -15,7 +15,6 @@ export interface Certificate {
   result?: string
   credentialId?: string
   verifyUrl?: string
-  status?: string
 }
 
 export interface CertificateGroup {
@@ -29,27 +28,6 @@ export interface CertificateGroup {
 const coursera = (code: string) => `https://coursera.org/verify/${code}`
 
 export const certificateGroups: CertificateGroup[] = [
-  {
-    id: 'microsoft',
-    name: 'Microsoft certification',
-    issuer: 'Microsoft',
-    summary: 'Earned by passing Microsoft’s proctored DP-600 exam.',
-    certificates: [
-      {
-        id: 'dp-600',
-        title: 'Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)',
-        issuer: 'Microsoft',
-        date: 'Earned April 2024',
-        covers:
-          'Building analytics solutions on Microsoft Fabric: preparing data, building semantic models, and securing and maintaining analytics assets.',
-        image: 'dp-600',
-        credentialId: 'F86FE113D7FFE148',
-        verifyUrl:
-          'https://learn.microsoft.com/en-us/users/anirudhedupuganti-2068/credentials/certification/fabric-analytics-engineer-associate',
-        status: 'expired April 2025',
-      },
-    ],
-  },
   {
     id: 'applied-genai',
     name: 'Applied Generative AI Specialization',
@@ -146,6 +124,26 @@ export const certificateGroups: CertificateGroup[] = [
         image: 'ags-python-basics',
         result: 'Project passed',
         credentialId: '9011994',
+      },
+    ],
+  },
+  {
+    id: 'microsoft',
+    name: 'Microsoft certification',
+    issuer: 'Microsoft',
+    summary: 'Earned by passing Microsoft’s proctored DP-600 exam.',
+    certificates: [
+      {
+        id: 'dp-600',
+        title: 'Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)',
+        issuer: 'Microsoft',
+        date: 'Earned April 2024',
+        covers:
+          'Building analytics solutions on Microsoft Fabric: preparing data, building semantic models, and securing and maintaining analytics assets.',
+        image: 'dp-600',
+        credentialId: 'F86FE113D7FFE148',
+        verifyUrl:
+          'https://learn.microsoft.com/en-us/users/anirudhedupuganti-2068/credentials/certification/fabric-analytics-engineer-associate',
       },
     ],
   },

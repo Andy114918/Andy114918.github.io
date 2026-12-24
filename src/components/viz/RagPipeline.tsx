@@ -211,7 +211,7 @@ export function RagPipeline() {
         </svg>
       </div>
 
-      <p className="mt-2 font-mono text-[0.7rem] text-faint">
+      <p className="mt-2 font-mono text-xs text-faint">
         Select a stage to see the reasoning behind it.
       </p>
 

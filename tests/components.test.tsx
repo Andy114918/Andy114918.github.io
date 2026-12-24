@@ -37,7 +37,7 @@ describe('Impact strip reflects the active lens', () => {
         <Impact />
       </LensProvider>
     )
-    const region = screen.getByLabelText('Selected impact', { selector: 'section' })
+    const region = screen.getByLabelText('Results at work')
     expect(within(region).getByText('5 TB')).toBeInTheDocument()
     expect(within(region).getByText('80%')).toBeInTheDocument()
     expect(within(region).queryByText('1.48s')).not.toBeInTheDocument()
@@ -50,7 +50,7 @@ describe('Impact strip reflects the active lens', () => {
         <Impact />
       </LensProvider>
     )
-    const region = screen.getByLabelText('Selected impact', { selector: 'section' })
+    const region = screen.getByLabelText('Results at work')
     expect(within(region).getByText('fewer ad hoc analyst requests')).toBeInTheDocument()
     expect(within(region).getByText('+40%')).toBeInTheDocument()
     expect(within(region).queryByText('5 TB')).not.toBeInTheDocument()
@@ -63,22 +63,19 @@ describe('Impact strip reflects the active lens', () => {
         <Impact />
       </LensProvider>
     )
-    const region = screen.getByLabelText('Selected impact', { selector: 'section' })
+    const region = screen.getByLabelText('Results at work')
     expect(within(region).getByText('91%')).toBeInTheDocument()
     expect(within(region).getByText('+40%')).toBeInTheDocument()
     expect(within(region).queryByText('5 TB')).not.toBeInTheDocument()
   })
 
-  it('renders a source label for every metric shown', () => {
-    setUrl('?lens=genai')
+  it('keeps a source on every metric shown', () => {
     render(
       <LensProvider>
         <Impact />
       </LensProvider>
     )
-    const region = screen.getByLabelText('Selected impact', { selector: 'section' })
-    // Four cards, each carrying its provenance.
-    expect(within(region).getAllByText(/Resume|Published paper/)).toHaveLength(4)
+    expect(screen.getAllByTitle(/Resume|paper|Paper|Adaptive/)).toHaveLength(4)
   })
 })
 

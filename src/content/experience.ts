@@ -21,6 +21,7 @@ export const roles: Role[] = [
     bullets: [
       {
         label: 'AI pipelines',
+        extra: true,
         text:
           'Built production generative AI pipelines for healthcare claims using Python and Dagster, with automated alerts, drift detection, and staged releases with rollback.',
         lenses: ALL,
@@ -33,6 +34,7 @@ export const roles: Role[] = [
       },
       {
         label: 'Safe SQL sandbox',
+        extra: true,
         text:
           'Built a SQL execution sandbox with schema validation, prompt-injection defenses, role-based access, and audit trails for HIPAA-protected data.',
         lenses: ALL,
@@ -114,6 +116,7 @@ export const roles: Role[] = [
       },
       {
         label: 'Data pipelines',
+        extra: true,
         text:
           'Built PySpark and SQL pipelines on Databricks and Amazon EMR with automated data quality checks.',
         lenses: ALL,
@@ -171,6 +174,7 @@ export const roles: Role[] = [
       },
       {
         label: 'Spark features',
+        extra: true,
         text: 'Developed Spark UDFs for equipment utilization and calibration features.',
         lenses: ALL,
       },
@@ -184,7 +188,7 @@ export const roles: Role[] = [
       {
         id: 'kvk-migration',
         value: '5 TB',
-        label: 'warehouse migrated, zero downtime',
+        label: 'warehouse moved with zero downtime',
         context: 'Financial reporting warehouse moved to Azure Synapse',
         source: 'resume',
         sourceNote: 'Resume, KVK Tech',
@@ -196,6 +200,16 @@ export const roles: Role[] = [
         value: '80%',
         label: 'lower query latency',
         context: 'After the Azure Synapse migration',
+        source: 'resume',
+        sourceNote: 'Resume, KVK Tech',
+        lenses: ALL,
+        measured: true,
+      },
+      {
+        id: 'kvk-part11',
+        value: 'Part 11',
+        label: 'audit controls built in',
+        context: 'Equipment-tracking app for FDA 21 CFR Part 11 records',
         source: 'resume',
         sourceNote: 'Resume, KVK Tech',
         lenses: ALL,
@@ -223,7 +237,7 @@ export const roles: Role[] = [
   {
     id: 'isro',
     title: 'Software Programming Intern',
-    company: 'ISRO, Indian Space Research Organisation',
+    company: 'ISRO',
     location: 'Hyderabad, India',
     period: 'Jan – Apr 2019',
     early: true,

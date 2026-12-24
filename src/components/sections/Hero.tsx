@@ -1,138 +1,61 @@
-import { motion, useReducedMotion } from 'framer-motion'
-import { availability, headline, pitch, profile, subPitch } from '@/content/profile'
+import { availability, headline, pitch, profile } from '@/content/profile'
 import { useLens } from '@/lens/LensContext'
-
-/**
- * Three proof points, fixed across lenses. These are the things almost no other
- * candidate for these roles can put on a page, so they lead regardless of which
- * track the reader came for.
- */
-const PROOF = [
-  { value: '2', label: 'patent applications', detail: 'Biomedical imaging, published in India' },
-  { value: '1st', label: 'author, ICICT 2026', detail: 'Adaptive IoT–AI Pest Control with LLM' },
-  { value: '10', label: 'press features', detail: 'The Hindu, Times of India, Deccan Chronicle' },
-]
+import { Impact } from './Impact'
 
 export function Hero() {
   const { lens } = useLens()
-  const reduced = useReducedMotion()
-
-  const fade = reduced
-    ? {}
-    : {
-        initial: { opacity: 0, y: 16 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
-      }
 
   return (
-    <section aria-labelledby="hero-heading" className="relative overflow-hidden">
-      {/* Soft accent wash behind the hero. Purely decorative. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-40 h-96 opacity-[0.07]
-                   [background:radial-gradient(60%_60%_at_50%_50%,rgb(var(--accent)),transparent)]"
-      />
-
-      <div className="shell relative py-16 sm:py-24">
-        <motion.div {...fade} className="flex flex-col gap-10 lg:flex-row lg:items-start">
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-500" />
-              <span className="font-mono text-xs text-muted">{availability}</span>
-            </div>
-
+    <section aria-labelledby="hero-heading" className="border-b border-line bg-surface">
+      <div className="shell py-8 sm:py-14">
+        <div className="grid grid-cols-[1fr_auto] items-start gap-x-5 sm:gap-x-12">
+          <div className="min-w-0">
             <h1
               id="hero-heading"
-              className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl"
+              className="text-3xl font-semibold tracking-tight sm:text-5xl lg:text-6xl"
             >
               {profile.name}
             </h1>
-
-            {/* Keyed on lens so the text re-animates when the lens changes,
-                making the switch legible rather than a silent swap. */}
-            <motion.p
-              key={`headline-${lens}`}
-              initial={reduced ? false : { opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
-              className="mt-3 text-lg font-medium text-accent sm:text-xl"
-            >
+            <p className="mt-2 text-lg font-medium text-accent sm:mt-3 sm:text-2xl">
               {headline[lens]}
-            </motion.p>
-
-            <motion.p
-              key={`pitch-${lens}`}
-              initial={reduced ? false : { opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: 0.05 }}
-              className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
-            >
-              {pitch[lens]}
-            </motion.p>
-
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-faint">{subPitch[lens]}</p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href={profile.resumePdf}
-                download
-                className="rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-accent-fg
-                           transition-opacity hover:opacity-90"
-              >
-                Download resume
-              </a>
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium
-                           text-fg transition-colors hover:border-accent"
-              >
-                GitHub
-              </a>
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium
-                           text-fg transition-colors hover:border-accent"
-              >
-                LinkedIn
-              </a>
-              <a
-                href={`mailto:${profile.email}`}
-                className="rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium
-                           text-fg transition-colors hover:border-accent"
-              >
-                Email
-              </a>
-            </div>
+            </p>
           </div>
+          <img
+            src={profile.photo}
+            alt={`Portrait of ${profile.name}`}
+            width={160}
+            height={160}
+            loading="eager"
+            className="h-20 w-20 shrink-0 rounded-2xl border border-line object-cover sm:row-span-2 sm:h-36 sm:w-36
+                       lg:h-52 lg:w-52"
+          />
+          <p className="col-span-2 mt-5 max-w-3xl sm:col-span-1 text-base leading-relaxed text-fg sm:text-xl sm:leading-relaxed">
+            {pitch[lens]}
+          </p>
+        </div>
+        <p className="mt-3 text-base text-muted">{availability}</p>
 
-          <div className="shrink-0 lg:w-72">
-            <img
-              src={profile.photo}
-              alt={`Portrait of ${profile.name}`}
-              width={144}
-              height={144}
-              loading="eager"
-              className="h-28 w-28 rounded-2xl border border-line object-cover sm:h-36 sm:w-36"
-            />
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href="#contact"
+            className="rounded-lg bg-accent px-5 py-3 text-base font-semibold text-accent-fg
+                       transition-opacity hover:opacity-90"
+          >
+            Contact me
+          </a>
+          <a
+            href={profile.resumePdf}
+            download
+            className="rounded-lg border border-line bg-surface px-5 py-3 text-base font-medium text-fg
+                       transition-colors hover:border-accent"
+          >
+            Download resume
+          </a>
+        </div>
 
-            <dl className="mt-6 space-y-4">
-              {PROOF.map((p) => (
-                <div key={p.label} className="border-l-2 border-accent/40 pl-4">
-                  <dt className="flex items-baseline gap-2">
-                    <span className="font-mono text-xl font-semibold text-fg">{p.value}</span>
-                    <span className="text-sm text-muted">{p.label}</span>
-                  </dt>
-                  <dd className="mt-0.5 text-xs leading-relaxed text-faint">{p.detail}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </motion.div>
+        <div className="mt-8 sm:mt-10">
+          <Impact />
+        </div>
       </div>
     </section>
   )

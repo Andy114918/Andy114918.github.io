@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { profile } from '@/content/profile'
 import type { Theme } from '@/lib/theme'
@@ -6,8 +7,8 @@ import { ThemeToggle } from './ThemeToggle'
 export const NAV_SECTIONS = [
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'work', label: 'Case studies' },
   { id: 'skills', label: 'Skills' },
-  { id: 'education', label: 'Education' },
   { id: 'certifications', label: 'Certifications' },
   { id: 'research', label: 'Research' },
   { id: 'contact', label: 'Contact' },
@@ -22,17 +23,18 @@ interface NavProps {
 export function Nav({ theme, onToggleTheme, onOpenPalette }: NavProps) {
   const { pathname } = useLocation()
   const onHome = pathname === '/'
+  const [menuOpen, setMenuOpen] = useState(false)
 
   // Anchors only resolve on the home page; from a case study they need to
   // navigate home first, so they become root-relative links with a hash.
   const href = (id: string) => (onHome ? `#${id}` : `/#${id}`)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-line bg-bg/95 backdrop-blur-md">
       <nav className="shell flex h-16 items-center justify-between gap-4" aria-label="Main">
         <Link
           to="/"
-          className="shrink-0 font-mono text-sm font-semibold tracking-tight hover:text-accent"
+          className="shrink-0 text-base font-semibold tracking-tight hover:text-accent"
         >
           {profile.name}
         </Link>
@@ -59,26 +61,38 @@ export function Nav({ theme, onToggleTheme, onOpenPalette }: NavProps) {
                        text-xs text-faint transition-colors hover:text-fg md:flex"
           >
             <span>Search</span>
-            <kbd className="rounded border border-line bg-surface px-1 font-mono text-[0.65rem]">
+            <kbd className="rounded border border-line bg-surface px-1 font-mono text-xs">
               ⌘K
             </kbd>
           </button>
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+          <button
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen((v) => !v)}
+            className="rounded-lg border border-line bg-raised px-3 py-1.5 text-sm font-medium text-fg lg:hidden"
+          >
+            {menuOpen ? 'Close' : 'Menu'}
+          </button>
         </div>
       </nav>
 
-      {/* Below lg the links sit in their own scrollable row. */}
-      <nav className="border-t border-line lg:hidden" aria-label="Sections">
-        <ul className="shell flex gap-5 overflow-x-auto">
+      {menuOpen && (
+        <ul id="mobile-menu" className="shell border-t border-line pb-4 pt-2 lg:hidden">
           {NAV_SECTIONS.map((s) => (
-            <li key={s.id} className="shrink-0">
-              <a href={href(s.id)} className="block py-3 text-sm text-muted hover:text-fg">
+            <li key={s.id}>
+              <a
+                href={href(s.id)}
+                onClick={() => setMenuOpen(false)}
+                className="block py-3 text-base font-medium text-fg hover:text-accent"
+              >
                 {s.label}
               </a>
             </li>
           ))}
         </ul>
-      </nav>
+      )}
     </header>
   )
 }

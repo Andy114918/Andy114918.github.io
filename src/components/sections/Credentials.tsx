@@ -1,4 +1,4 @@
-import { Section } from '@/components/ui/primitives'
+import { Section, ShowAll } from '@/components/ui/primitives'
 import {
   certificateCount,
   certificateGroups,
@@ -11,7 +11,7 @@ const imagePath = (name: string, thumb = false) =>
   `/media/certificates/${name}${thumb ? '-thumb' : ''}.webp`
 
 function CertificateCard({ cert }: { cert: Certificate }) {
-  const meta = [cert.date, cert.result, cert.status].filter(Boolean).join(' · ')
+  const meta = [cert.date, cert.result].filter(Boolean).join(' · ')
   return (
     <li className="card flex overflow-hidden sm:flex-col">
       <a
@@ -32,11 +32,11 @@ function CertificateCard({ cert }: { cert: Certificate }) {
       </a>
       <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
         <h4 className="text-sm font-semibold leading-snug">{cert.title}</h4>
-        <p className="mt-1 text-xs text-muted">{cert.issuer}</p>
-        <p className="mt-1 text-xs text-muted">{meta}</p>
+        <p className="mt-1 text-sm text-muted">{cert.issuer}</p>
+        <p className="mt-1 text-sm text-muted">{meta}</p>
         <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{cert.covers}</p>
         {cert.credentialId && (
-          <p className="mt-3 break-words text-xs text-faint">Certificate ID {cert.credentialId}</p>
+          <p className="mt-3 break-words text-sm text-muted">Certificate ID {cert.credentialId}</p>
         )}
         {cert.verifyUrl && (
           <a
@@ -54,55 +54,64 @@ function CertificateCard({ cert }: { cert: Certificate }) {
   )
 }
 
-export function Education() {
+const FEATURED = ['applied-genai', 'dp-600', 'ibm-ai-engineering', 'cs50x']
+
+export function Credentials() {
+  const all = certificateGroups.flatMap((g) => g.certificates)
+  const featured = FEATURED.map((id) => all.find((c) => c.id === id)).filter(
+    (c): c is Certificate => Boolean(c)
+  )
+
   return (
-    <Section id="education" eyebrow="Education" title="Degrees">
-      <ol className="grid gap-4 md:grid-cols-3">
+    <Section id="certifications" title="Education and certifications" tone="raised">
+      <ol className="grid gap-8 md:grid-cols-3">
         {education.map((e) => (
-          <li key={e.id} className="card p-5">
-            <p className="text-sm text-muted">{e.period}</p>
-            <h3 className="mt-2 text-base font-semibold tracking-tight">{e.degree}</h3>
-            <p className="mt-1 text-sm text-muted">
-              {e.institution}, {e.location}
-            </p>
-            {e.note && <p className="mt-2 text-sm leading-relaxed text-muted">{e.note}</p>}
+          <li key={e.id}>
+            <h3 className="text-lg font-semibold tracking-tight">{e.degree}</h3>
+            <p className="mt-1 text-base text-fg">{e.institution}</p>
+            <p className="mt-0.5 text-base text-muted">{e.period}</p>
           </li>
         ))}
       </ol>
-    </Section>
-  )
-}
 
-export function Credentials() {
-  return (
-    <Section
-      id="certifications"
-      eyebrow="Certifications"
-      title={`${certificateCount} certificates, and what each one covers`}
-      lead="Select a certificate to see it full size. Where the issuer offers online verification, the link is included."
-      tone="raised"
-    >
-      <div className="space-y-14">
-        {certificateGroups.map((group) => (
-          <div key={group.id}>
-            <h3 className="text-lg font-semibold tracking-tight">{group.name}</h3>
-            <p className="mt-1 text-sm font-medium text-accent">{group.issuer}</p>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{group.summary}</p>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {group.certificates.map((c) => (
-                <CertificateCard key={c.id} cert={c} />
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-
-      <h3 className="mt-14 text-lg font-semibold tracking-tight">Other courses</h3>
-      <ul className="mt-4 grid list-disc gap-x-10 gap-y-2 pl-5 text-sm text-muted marker:text-faint md:grid-cols-2">
-        {otherCourses.map((c) => (
-          <li key={c}>{c}</li>
+      <ul className="mt-10 grid gap-x-12 border-t border-line md:grid-cols-2">
+        {featured.map((c) => (
+          <li key={c.id} className="border-b border-line py-5">
+            <h3 className="text-base font-semibold leading-snug">{c.title}</h3>
+            <p className="mt-1 text-base text-muted">
+              {c.issuer}, {c.date.replace('Earned ', '')}
+            </p>
+          </li>
         ))}
       </ul>
+
+      <div className="mt-8">
+        <ShowAll label={`Show all ${certificateCount} certificates`}>
+          <p className="max-w-2xl text-base text-muted">
+            Select a certificate to see it full size. Verification links are included where the
+            issuer offers them.
+          </p>
+          <div className="mt-8 space-y-12">
+            {certificateGroups.map((group) => (
+              <div key={group.id}>
+                <h3 className="text-lg font-semibold tracking-tight">{group.name}</h3>
+                <p className="mt-1 max-w-3xl text-base leading-relaxed text-muted">{group.summary}</p>
+                <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {group.certificates.map((c) => (
+                    <CertificateCard key={c.id} cert={c} />
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <h3 className="mt-12 text-lg font-semibold tracking-tight">Other courses</h3>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-base text-muted">
+            {otherCourses.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+        </ShowAll>
+      </div>
     </Section>
   )
 }

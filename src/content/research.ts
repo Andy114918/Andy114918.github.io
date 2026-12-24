@@ -167,7 +167,7 @@ export const education = [
     degree: 'PhD, Computer Science',
     institution: 'Andhra University',
     location: 'Visakhapatnam, India',
-    period: '08/2023 – Present',
+    period: 'Aug 2023 – Present',
     note: 'Research scholar, Department of Computer Science & Systems Engineering',
   },
   {
@@ -175,7 +175,7 @@ export const education = [
     degree: 'Master’s, Computer Programming',
     institution: 'DePaul University',
     location: 'Chicago, IL',
-    period: '08/2020 – 05/2021',
+    period: 'Aug 2020 – May 2021',
     note: '',
   },
   {
@@ -183,7 +183,7 @@ export const education = [
     degree: 'Bachelor’s, Computer Science',
     institution: 'Andhra University',
     location: 'Visakhapatnam, India',
-    period: '08/2015 – 05/2019',
+    period: 'Aug 2015 – May 2019',
     note: '',
   },
 ]

@@ -37,14 +37,14 @@ export function AgentTree() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="rounded-lg border border-accent bg-accent/10 px-4 py-2.5">
             <p className="text-sm font-semibold text-fg">Supervisor</p>
-            <p className="mt-0.5 font-mono text-[0.65rem] text-faint">
+            <p className="mt-0.5 font-mono text-xs text-faint">
               decides delegation at runtime
             </p>
           </div>
           <button
             type="button"
             onClick={() => setStep(0)}
-            className="rounded-md border border-line bg-raised px-2.5 py-1 font-mono text-[0.7rem]
+            className="rounded-md border border-line bg-raised px-2.5 py-1 font-mono text-xs
                        text-muted transition-colors hover:text-fg"
           >
             Replay
@@ -66,7 +66,7 @@ export function AgentTree() {
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-sm font-medium text-fg">{agent.name}</p>
                   <span
-                    className={`font-mono text-[0.6rem] uppercase tracking-wider ${
+                    className={`font-mono text-xs uppercase tracking-wider ${
                       dispatched ? 'text-accent' : 'text-faint'
                     }`}
                   >
