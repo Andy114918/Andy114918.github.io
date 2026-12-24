@@ -2,7 +2,18 @@
 
 Personal portfolio for **Anirudh Edupuganti** — Data / AI / Gen AI engineering.
 
-Live at **https://andy114918.github.io**
+**[Open the live site →](https://andy114918.github.io)**
+
+[![Portfolio preview](public/og-image.png)](https://andy114918.github.io)
+
+## Quickstart: 5 minutes
+
+```bash
+git clone https://github.com/Andy114918/Andy114918.github.io.git
+cd Andy114918.github.io
+npm install
+npm run dev
+```
 
 ---
 
@@ -23,12 +34,7 @@ file under `src/content/` — no component changes.
 
 React 18 · TypeScript (strict) · Vite 6 · Tailwind · Recharts · Framer Motion · Vitest
 
-## Local development
-
-```bash
-npm install
-npm run dev
-```
+## Commands
 
 | Command | What it does |
 | --- | --- |
