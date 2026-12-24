@@ -19,15 +19,13 @@ export function Section({ id, title, lead, children, tone = 'base' }: SectionPro
       className={tone === 'raised' ? 'border-y border-line bg-surface' : ''}
     >
       <div className="shell py-14 sm:py-20">
-        <Reveal>
-          <h2
-            id={`${id}-heading`}
-            className="text-3xl font-semibold tracking-tight sm:text-4xl"
-          >
-            {title}
-          </h2>
-          {lead && <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">{lead}</p>}
-        </Reveal>
+        <h2
+          id={`${id}-heading`}
+          className="text-3xl font-semibold tracking-tight sm:text-4xl"
+        >
+          {title}
+        </h2>
+        {lead && <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">{lead}</p>}
         <div className="mt-8">{children}</div>
       </div>
     </section>
