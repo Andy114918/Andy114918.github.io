@@ -7,7 +7,7 @@ export function Footer() {
         <div>
           <p className="text-base font-semibold">{profile.name}</p>
           <p className="mt-1 text-sm text-muted">
-            {profile.location} · AI Engineer, regulated healthcare
+            {profile.location} · Staff-level AI Engineer, regulated healthcare
           </p>
         </div>
 

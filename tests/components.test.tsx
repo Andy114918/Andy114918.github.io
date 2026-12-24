@@ -39,7 +39,7 @@ describe('Impact strip reflects the active lens', () => {
     )
     const region = screen.getByLabelText('Results at work')
     expect(within(region).getByText('5 TB')).toBeInTheDocument()
-    expect(within(region).getByText('80%')).toBeInTheDocument()
+    expect(within(region).getByText('2 teams')).toBeInTheDocument()
     expect(within(region).queryByText('1.48s')).not.toBeInTheDocument()
   })
 
@@ -51,7 +51,7 @@ describe('Impact strip reflects the active lens', () => {
       </LensProvider>
     )
     const region = screen.getByLabelText('Results at work')
-    expect(within(region).getByText('fewer ad hoc analyst requests')).toBeInTheDocument()
+    expect(within(region).getByText('2 teams')).toBeInTheDocument()
     expect(within(region).getByText('+40%')).toBeInTheDocument()
     expect(within(region).queryByText('5 TB')).not.toBeInTheDocument()
   })

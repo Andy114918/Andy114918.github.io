@@ -11,9 +11,9 @@ import type { Bullet, Lens, Metric, Project, Role, SkillGroup } from '@/content/
  * that and testable — a scoring heuristic would just hide the decision.
  */
 export const HERO_METRIC_IDS: Record<Lens, string[]> = {
-  data: ['kvk-migration', 'kvk-latency', 'charter-nba', 'elevance-sql'],
-  ai: ['elevance-sql', 'elevance-requests', 'charter-nba', 'rag-accuracy'],
-  genai: ['elevance-sql', 'elevance-rework', 'rag-accuracy', 'agri-detection'],
+  data: ['kvk-migration', 'elevance-teams', 'charter-nba', 'elevance-sql'],
+  ai: ['elevance-teams', 'elevance-sql', 'charter-nba', 'rag-accuracy'],
+  genai: ['elevance-teams', 'elevance-sql', 'rag-accuracy', 'agri-detection'],
 }
 
 /** Every metric defined anywhere in the content layer. */

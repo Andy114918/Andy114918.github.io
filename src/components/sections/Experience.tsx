@@ -25,7 +25,7 @@ export function Experience() {
 
             <div>
               <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-3">
-                {role.metrics.map((m) => (
+                {role.metrics.filter((m) => !m.heroOnly).map((m) => (
                   <div key={m.id} className="flex flex-col-reverse justify-end">
                     <dt className="mt-1 text-base leading-snug text-fg">
                       {m.label}

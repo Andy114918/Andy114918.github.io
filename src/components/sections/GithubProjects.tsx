@@ -8,22 +8,17 @@ import {
 } from '@/content/github'
 
 function DiagramView({ diagram }: { diagram: Diagram }) {
-  if (diagram.kind === 'match') {
+  if (diagram.kind === 'image') {
     return (
-      <figure
-        aria-label={diagram.label}
-        className="flex h-full flex-col justify-center rounded-lg bg-raised p-5"
-      >
-        <figcaption className="text-base font-semibold">{diagram.heading}</figcaption>
-        <dl className="mt-3 divide-y divide-line">
-          {diagram.rows.map((r) => (
-            <div key={r.from} className="flex flex-wrap justify-between gap-x-4 py-3 text-base">
-              <dt className="text-muted">{r.from}</dt>
-              <dd className="font-medium text-fg">{r.to}</dd>
-            </div>
-          ))}
-        </dl>
-      </figure>
+      <img
+        src={diagram.src}
+        alt={diagram.label}
+        width={1050}
+        height={1014}
+        loading="lazy"
+        className="mx-auto aspect-[64/101] w-full max-w-xs rounded-lg object-cover object-right
+                   sm:aspect-auto sm:max-w-none"
+      />
     )
   }
   return (
@@ -61,16 +56,23 @@ const CTA =
 function FeaturedCard({ project }: { project: GithubProject }) {
   const f = project.featured
   if (!f) return null
+  const wide = f.diagram.kind === 'image'
   const href = project.liveUrl ?? project.repoUrl
-  return (
-    <li className="card flex flex-col p-6">
+
+  const intro = (
+    <>
       <h3 className="text-lg font-semibold tracking-tight">{project.name}</h3>
-      <p className="mt-4 text-3xl font-semibold tracking-tight text-accent">{f.result}</p>
-      <p className="mt-1 text-base leading-snug text-fg lg:min-h-[2.75rem]">{f.resultLabel}</p>
-      <div className="mt-5 lg:h-[17.5rem]">
-        <DiagramView diagram={f.diagram} />
-      </div>
-      <ul className="mt-5 flex-1 list-disc space-y-2 pl-5 text-base leading-relaxed text-fg marker:text-muted">
+      <p
+        className={`mt-4 font-semibold tracking-tight text-accent ${wide ? 'text-4xl sm:text-5xl' : 'text-3xl'}`}
+      >
+        {f.result}
+      </p>
+      <p className={`mt-1 leading-snug text-fg ${wide ? 'text-lg' : 'text-base'}`}>{f.resultLabel}</p>
+    </>
+  )
+  const details = (
+    <>
+      <ul className="mt-5 list-disc space-y-2 pl-5 text-base leading-relaxed text-fg marker:text-muted">
         {f.points.map((p) => (
           <li key={p}>{p}</li>
         ))}
@@ -90,12 +92,36 @@ function FeaturedCard({ project }: { project: GithubProject }) {
           </a>
         )}
       </div>
+    </>
+  )
+
+  if (wide) {
+    return (
+      <li className="card grid items-center gap-8 p-6 sm:p-8 lg:col-span-2 lg:grid-cols-2 lg:gap-12">
+        <div>
+          {intro}
+          {details}
+        </div>
+        <DiagramView diagram={f.diagram} />
+      </li>
+    )
+  }
+  return (
+    <li className="card flex flex-col p-6 sm:p-8">
+      {intro}
+      <div className="mt-5">
+        <DiagramView diagram={f.diagram} />
+      </div>
+      {details}
     </li>
   )
 }
 
 export function GithubProjects() {
-  const featured = githubProjects.filter((p) => p.featured)
+  // The one with a real screenshot goes first, full width.
+  const featured = githubProjects
+    .filter((p) => p.featured)
+    .sort((a, b) => Number(b.featured?.diagram.kind === 'image') - Number(a.featured?.diagram.kind === 'image'))
   const rest = [
     ...githubProjects
       .filter((p) => !p.featured)
@@ -111,7 +137,7 @@ export function GithubProjects() {
 
   return (
     <Section id="projects" title="Projects" tone="raised">
-      <ul className="grid gap-5 lg:grid-cols-3">
+      <ul className="grid gap-5 lg:grid-cols-2">
         {featured.map((p) => (
           <FeaturedCard key={p.id} project={p} />
         ))}

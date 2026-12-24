@@ -83,6 +83,17 @@ export const roles: Role[] = [
         lenses: ALL,
         measured: true,
       },
+      {
+        id: 'elevance-teams',
+        value: '2 teams',
+        label: 'on the LLM evaluation framework I built',
+        context: 'Actuarial and claims; tracks accuracy, false positives and rework hours',
+        source: 'resume',
+        sourceNote: 'Resume, Elevance Health',
+        lenses: ALL,
+        heroOnly: true,
+        measured: true,
+      },
     ],
   },
   {

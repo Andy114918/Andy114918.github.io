@@ -26,7 +26,9 @@ export function ResearchDetails() {
               src={letter.image}
               alt="Letter of appreciation from the Dr. Ambedkar Foundation, Ministry of Social Justice and Empowerment, Government of India"
               loading="lazy"
-              className="w-full rounded-lg border border-line"
+              width={600}
+              height={848}
+              className="h-auto w-full rounded-lg border border-line"
             />
           </div>
         </div>

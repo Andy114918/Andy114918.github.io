@@ -1,4 +1,4 @@
-import { availability, headline, pitch, profile } from '@/content/profile'
+import { availability, current, headline, pitch, profile } from '@/content/profile'
 import { useLens } from '@/lens/LensContext'
 import { Impact } from './Impact'
 
@@ -7,12 +7,12 @@ export function Hero() {
 
   return (
     <section aria-labelledby="hero-heading" className="border-b border-line bg-surface">
-      <div className="shell py-8 sm:py-14">
+      <div className="shell py-6 sm:py-14">
         <div className="grid grid-cols-[1fr_auto] items-start gap-x-5 sm:gap-x-12">
           <div className="min-w-0">
             <h1
               id="hero-heading"
-              className="text-3xl font-semibold tracking-tight sm:text-5xl lg:text-6xl"
+              className="text-2xl font-semibold tracking-tight sm:text-5xl lg:text-6xl"
             >
               {profile.name}
             </h1>
@@ -26,16 +26,19 @@ export function Hero() {
             width={160}
             height={160}
             loading="eager"
-            className="h-20 w-20 shrink-0 rounded-2xl border border-line object-cover sm:row-span-2 sm:h-36 sm:w-36
+            className="h-16 w-16 shrink-0 rounded-2xl border border-line object-cover sm:row-span-2 sm:h-36 sm:w-36
                        lg:h-52 lg:w-52"
           />
-          <p className="col-span-2 mt-5 max-w-3xl sm:col-span-1 text-base leading-relaxed text-fg sm:text-xl sm:leading-relaxed">
+          <p className="col-span-2 mt-4 max-w-3xl sm:col-span-1 text-base leading-relaxed text-fg sm:text-xl sm:leading-relaxed">
             {pitch[lens]}
           </p>
         </div>
-        <p className="mt-3 text-base text-muted">{availability}</p>
+        <p className="mt-3 text-base text-muted">
+          <span className="hidden sm:inline">{current}. </span>
+          {availability}.
+        </p>
 
-        <div className="mt-6 flex flex-wrap items-center gap-3">
+        <div className="mt-5 flex flex-wrap items-center gap-3">
           <a
             href="#contact"
             className="rounded-lg bg-accent px-5 py-3 text-base font-semibold text-accent-fg
@@ -53,7 +56,7 @@ export function Hero() {
           </a>
         </div>
 
-        <div className="mt-8 sm:mt-10">
+        <div className="mt-6 sm:mt-10">
           <Impact />
         </div>
       </div>
