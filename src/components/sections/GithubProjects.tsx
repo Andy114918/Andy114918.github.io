@@ -94,7 +94,7 @@ export function GithubProjects() {
         ))}
       </ol>
 
-      <h3 className="mt-14 text-lg font-semibold tracking-tight">Smaller projects and experiments</h3>
+      <h3 className="mt-14 text-lg font-semibold tracking-tight">Other projects</h3>
       <ul className="mt-5 grid gap-x-10 md:grid-cols-2">
         {experiments.map((e) => (
           <li key={e.id} className="border-t border-line py-5">
